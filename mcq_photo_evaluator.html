@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MCQ Photo Evaluator — 100 Questions</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#65718a;--line:#dce2ee;--blue:#2457d6;--green:#16834a;--red:#c33b45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#172b55;color:white;padding:18px 16px}header h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:#d5def5;font-size:13px}
+main{max-width:1050px;margin:auto;padding:14px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 2px 8px #14264a0a}
+h2{font-size:17px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,.filebtn{border:0;border-radius:9px;background:var(--blue);color:white;padding:11px 14px;font-weight:650;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button.secondary,.filebtn.secondary{background:#e9eefb;color:#2147a5}button.dark{background:#26344e}button.danger{background:#a92e3a}button:disabled{opacity:.5;cursor:not-allowed}
+input,select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px;background:white;color:var(--ink)}
+input[type=text]{width:100%}label{font-weight:600;font-size:13px;display:block;margin-bottom:5px}
+#video,#preview{width:100%;max-height:420px;object-fit:contain;background:#111;border-radius:10px;margin-top:10px}
+#preview{display:none;background:#edf0f5}.thumb{width:92px;height:92px;object-fit:cover;border:1px solid var(--line);border-radius:8px}.photoItem{display:flex;flex-direction:column;gap:4px;align-items:center;font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.answer{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;background:#fbfcff}
+.answer b{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.answer select{width:100%;padding:6px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{background:#f2f5fc;border-radius:10px;padding:10px}.stat strong{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+#status{padding:9px 11px;background:#f1f5ff;border-radius:8px;color:#24458e;margin-top:9px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{background:#f5f7fb}
+.scroll{overflow:auto;max-height:360px}
+.notice{background:#fff8e8;border:1px solid #f1d79a;border-radius:9px;padding:10px;font-size:13px;color:#664b13}
+@media(max-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}header h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header><h1>MCQ Photo Evaluator</h1><p>100-question handwritten answer sheet • Camera / photo upload • Automatic scoring</p></header>
+<main>
+<section class="card">
+<h2>1. Student details</h2>
+<div class="row">
+<div style="flex:1;min-width:180px"><label for="student">Student name</label><input id="student" type="text" placeholder="Enter student name"></div>
+<div style="flex:1;min-width:130px"><label for="roll">Roll number</label><input id="roll" type="text" placeholder="Roll number"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>2. Capture handwritten answer sheet</h2>
+<p class="muted">Upload up to 10 photos for one student. Each photo can contain up to 50 numbered answers. The app combines detections into the same 100-question answer sheet; overlapping question numbers are flagged for review.</p>
+<div class="row">
+<button id="startCam">Start camera</button><button id="capture" class="secondary" disabled>Take photo</button><button id="stopCam" class="dark" disabled>Stop camera</button>
+<label class="filebtn secondary" for="photo">Upload photos (up to 10)</label><input id="photo" type="file" accept="image/*" capture="environment" multiple hidden>
+</div>
+<video id="video" autoplay playsinline muted></video>
+<canvas id="canvas" hidden></canvas>
+<div id="photoGallery" class="row" style="margin-top:10px"></div>
+<div class="row" style="margin-top:10px"><button id="recognize" disabled>Read all photos</button><button id="clearPhoto" class="secondary">Clear all photos</button></div>
+<div id="status" role="status">Ready. Capture or upload a photo to begin.</div>
+<div id="duplicateReport" class="muted" style="margin-top:8px"></div>
+<div class="notice" style="margin-top:10px"><b>Recognition note:</b> Handwriting recognition in a normal browser is imperfect. This app uses browser OCR as a first pass; handwritten A/B/C/D marks may be missed or misread. Always review the detected answers below before evaluating. For best results, write one large capital letter per numbered line.</div>
+</section>
+
+<section class="card">
+<h2>3. Answer key (100 questions)</h2>
+<p class="muted">Choose the correct option for each question. You can also paste a 100-character key (for example: ABCD...).</p>
+<div class="row" style="margin-bottom:10px">
+<div style="flex:1;min-width:220px"><label for="bulkKey">Paste answer key</label><input id="bulkKey" type="text" maxlength="100" placeholder="Example: ABCDABCD..."></div>
+<button id="applyKey" class="secondary" style="align-self:end">Apply key</button>
+<button id="clearKey" class="secondary" style="align-self:end">Clear key</button>
+</div>
+<div id="keyGrid" class="grid"></div>
+</section>
+
+<section class="card">
+<h2>4. Detected answers — review and correct</h2>
+<p class="muted">OCR results are editable. Set blank or uncertain answers manually. Only A, B, C and D are accepted.</p>
+<div class="row" style="margin-bottom:10px">
+<button id="clearAnswers" class="secondary">Clear student answers</button>
+<button id="fillBlank" class="secondary">Set remaining blanks to unanswered</button>
+</div>
+<div id="answerGrid" class="grid"></div>
+</section>
+
+<section class="card">
+<h2>5. Evaluate and results</h2>
+<div class="row" style="margin-bottom:12px">
+<div><label for="marks">Marks per correct answer</label><input id="marks" type="number" min="0" step="0.25" value="1" style="width:110px"></div>
+<div><label for="negative">Negative mark (optional)</label><input id="negative" type="number" min="0" step="0.25" value="0" style="width:110px"></div>
+<button id="evaluate" style="align-self:end">Evaluate paper</button>
+</div>
+<div class="stats">
+<div class="stat"><strong id="correct">—</strong><span>Correct</span></div>
+<div class="stat"><strong id="wrong">—</strong><span>Wrong</span></div>
+<div class="stat"><strong id="unanswered">—</strong><span>Unanswered</span></div>
+<div class="stat"><strong id="score">—</strong><span>Score / percentage</span></div>
+</div>
+<div id="resultText" class="muted" style="margin-top:10px">Enter the answer key and student answers, then select Evaluate paper.</div>
+<div class="row" style="margin-top:12px"><button id="downloadCsv" class="secondary">Download result CSV</button><button id="print" class="dark">Print result</button></div>
+<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Q.No.</th><th>Key</th><th>Student</th><th>Result</th></tr></thead><tbody id="resultRows"><tr><td colspan="4" class="muted">No evaluation yet.</td></tr></tbody></table></div>
+</section>
+<p class="muted" style="text-align:center;padding:4px 0 14px">Works locally in this browser. Camera requires HTTPS or localhost permission. OCR library is loaded from a CDN and needs internet access.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const N=100, letters=['','A','B','C','D'];
+let key=Array(N).fill(''), answers=Array(N).fill(''), stream=null, photos=[], lastRows=[];
+const $=id=>document.getElementById(id);
+function makeGrid(id,arr,change){
+ const root=$(id); root.innerHTML='';
+ arr.forEach((v,i)=>{
+  const box=document.createElement('div');box.className='answer';
+  const b=document.createElement('b');b.textContent='Q'+(i+1);
+  const s=document.createElement('select');s.setAttribute('aria-label','Question '+(i+1));
+  letters.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x||'—';s.appendChild(o)});
+  s.value=v;s.addEventListener('change',()=>change(i,s.value));
+  box.append(b,s);root.appendChild(box);
+ });
+}
+function render(){makeGrid('keyGrid',key,(i,v)=>key[i]=v);makeGrid('answerGrid',answers,(i,v)=>answers[i]=v)}
+render();
+function status(t){$('status').textContent=t}
+$('startCam').onclick=async()=>{
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('video').srcObject=stream;$('video').style.display='block';$('capture').disabled=false;$('stopCam').disabled=false;status('Camera is on. Position the full answer sheet inside the frame.')}
+ catch(e){status('Could not start camera: '+e.message+'. Allow camera permission and use HTTPS or localhost.')}
+};
+$('stopCam').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null;$('capture').disabled=true;$('stopCam').disabled=true;status('Camera stopped.')};
+function addPhoto(src,label){
+ if(photos.length>=10){status('Maximum 10 photos per student. Remove or clear a photo before adding more.');return}
+ photos.push({src,label:label||('Photo '+(photos.length+1))});
+ renderPhotos();$('recognize').disabled=false;
+ status(photos.length+' photo(s) ready. Each photo can contain up to 50 numbered answers. Tap “Read all photos”.');
+}
+function renderPhotos(){
+ const g=$('photoGallery');g.innerHTML='';
+ photos.forEach((p,i)=>{
+  const wrap=document.createElement('div');wrap.className='photoItem';
+  const img=document.createElement('img');img.className='thumb';img.src=p.src;img.alt=p.label;
+  const cap=document.createElement('span');cap.textContent=p.label;
+  const del=document.createElement('button');del.className='secondary';del.textContent='Remove';del.style.padding='5px 8px';del.onclick=()=>{photos.splice(i,1);renderPhotos();$('recognize').disabled=!photos.length;status(photos.length+' photo(s) remaining.')};
+  wrap.append(img,cap,del);g.appendChild(wrap);
+ });
+}
+$('capture').onclick=()=>{const v=$('video'),c=$('canvas');if(!v.videoWidth){status('Camera preview is not ready yet.');return}if(photos.length>=10){status('Maximum 10 photos reached.');return}c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);addPhoto(c.toDataURL('image/jpeg',.92),'Camera photo '+(photos.length+1))};
+$('photo').onchange=async e=>{
+ const files=Array.from(e.target.files||[]);
+ if(!files.length)return;
+ const remaining=10-photos.length;
+ if(remaining<=0){status('Maximum 10 photos per student reached.');e.target.value='';return}
+ const selected=files.slice(0,remaining);
+ for(const f of selected){
+  const src=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});
+  addPhoto(src,f.name);
+ }
+ if(files.length>remaining)status('Added '+remaining+' photo(s). Only 10 photos are allowed per student.');
+ e.target.value='';
+};
+$('clearPhoto').onclick=()=>{photos=[];renderPhotos();$('photo').value='';$('recognize').disabled=true;$('duplicateReport').textContent='';status('All photos cleared.')};
+function parseOCR(text){
+ const found={};
+ // Accept common formats such as "1 A", "01. B", "1)C", "Q1: D".
+ const lines=text.toUpperCase().replace(/[：]/g,':').split(/\r?\n/);
+ for(const line of lines){
+  const m=line.match(/(?:^|\b)(?:Q\s*)?(\d{1,3})\s*[\.\):\-]?\s*[:\-]?\s*([ABCD])(?:\b|$)/);
+  if(m){const n=+m[1];if(n>=1&&n<=100)found[n-1]=m[2]}
+ }
+ // Also parse compact "1 A 2 B" sequences
+ const re=/(?:Q\s*)?(\d{1,3})\s*[\.\):\-]?\s*([ABCD])\b/g;let m;
+ while((m=re.exec(text.toUpperCase()))!==null){const n=+m[1];if(n>=1&&n<=100)found[n-1]=m[2]}
+ return found;
+}
+$('recognize').onclick=async()=>{
+ if(!photos.length)return;
+ if(!window.Tesseract){status('OCR library did not load. Check internet and reload the page.');return}
+ $('recognize').disabled=true;
+ const merged={},seen={},duplicates=[],perPhoto=[];
+ try{
+  for(let p=0;p<photos.length;p++){
+   status('Reading photo '+(p+1)+' of '+photos.length+'…');
+   const result=await Tesseract.recognize(photos[p].src,'eng',{logger:m=>{if(m.status)status('Photo '+(p+1)+'/'+photos.length+': '+m.status+(m.progress!=null?' '+Math.round(m.progress*100)+'%':''))}});
+   const found=parseOCR(result.data.text);
+   const entries=Object.entries(found).slice(0,50);
+   perPhoto.push(entries.length);
+   for(const [idx,val] of entries){
+    if(seen[idx]){
+     duplicates.push({q:+idx+1,first:seen[idx].answer,again:val,firstPhoto:seen[idx].photo,photo:p+1,
+       match:seen[idx].answer===val});
+    } else {
+     seen[idx]={answer:val,photo:p+1};
+     merged[idx]=val;
+    }
+   }
+  }
+  let count=0;Object.entries(merged).forEach(([i,v])=>{answers[+i]=v;count++});render();
+  const report=$('duplicateReport');
+  if(duplicates.length){
+   report.innerHTML='<b>Question-number comparison:</b><br>'+duplicates.map(d=>'Q'+d.q+' — Photo '+d.firstPhoto+': '+d.first+'; Photo '+d.photo+': '+d.again+' — <b style="color:'+(d.match?'#16834a':'#c33b45')+'">'+(d.match?'SAME answer':'DIFFERENT answer')+'</b>').join('<br>');
+  } else {
+   report.textContent='No duplicate question numbers found across the photos.';
+  }
+  const same=duplicates.filter(d=>d.match).length, different=duplicates.length-same;
+  status('Finished '+photos.length+' photo(s). Detected '+count+' unique question numbers. Per photo: '+perPhoto.join(', ')+'. Duplicate question numbers: '+duplicates.length+' ('+same+' same answer, '+different+' different answers). Review the comparison below.');
+ }catch(e){status('OCR failed: '+e.message)}
+ finally{$('recognize').disabled=!photos.length}
+};
+$('applyKey').onclick=()=>{
+ const raw=$('bulkKey').value.toUpperCase().replace(/[^ABCD]/g,'');
+ if(raw.length!==100){status('Please enter exactly 100 letters A, B, C or D in the answer-key box. Found '+raw.length+'.');return}
+ key=raw.split('');render();status('Answer key applied (100 answers).')
+};
+$('clearKey').onclick=()=>{key=Array(N).fill('');$('bulkKey').value='';render()};
+$('clearAnswers').onclick=()=>{answers=Array(N).fill('');render();status('Student answers cleared.')};
+$('fillBlank').onclick=()=>{render();status('Blank answers remain unanswered.')};
+function evaluate(){
+ const per=Number($('marks').value),neg=Number($('negative').value);
+ if(key.some(x=>!x)){alert('Complete all 100 answers in the answer key first.');return}
+ if(!Number.isFinite(per)||per<0||!Number.isFinite(neg)||neg<0){alert('Enter valid non-negative marks.');return}
+ let c=0,w=0,u=0,total=0;lastRows=[];
+ for(let i=0;i<N;i++){
+  let result;
+  if(!answers[i]){u++;result='Unanswered'}
+  else if(answers[i]===key[i]){c++;total+=per;result='Correct'}
+  else{w++;total-=neg;result='Wrong'}
+  lastRows.push({q:i+1,key:key[i],answer:answers[i],result});
+ }
+ const max=N*per,pct=max?Math.max(0,total)/max*100:0;
+ $('correct').textContent=c;$('wrong').textContent=w;$('unanswered').textContent=u;
+ $('score').textContent=total.toFixed(2)+' / '+max.toFixed(2);
+ $('resultText').textContent=($('student').value||'Student')+' • Roll: '+($('roll').value||'—')+' • '+pct.toFixed(2)+'%';
+ $('resultRows').innerHTML=lastRows.map(r=>`<tr><td>${r.q}</td><td>${r.key}</td><td>${r.answer||'—'}</td><td style="color:${r.result==='Correct'?'#16834a':r.result==='Wrong'?'#c33b45':'#65718a'}">${r.result}</td></tr>`).join('');
+}
+$('evaluate').onclick=evaluate;
+$('downloadCsv').onclick=()=>{
+ if(!lastRows.length){alert('Evaluate the paper first.');return}
+ const rows=[['Student',$('student').value],['Roll number',$('roll').value],[],['Question','Answer key','Student answer','Result'],...lastRows.map(r=>[r.q,r.key,r.answer,r.result])];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='mcq_result_'+(($('roll').value||'student').replace(/[^a-z0-9_-]/gi,'_'))+'.csv';a.click();URL.revokeObjectURL(a.href);
+};
+$('print').onclick=()=>{if(!lastRows.length){alert('Evaluate the paper first.');return}window.print()};
+</script>
+</body></html>
