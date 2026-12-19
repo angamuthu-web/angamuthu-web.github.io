@@ -1,328 +1,1916 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Classroom — Assessment</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<style>
-:root{--bg:#f5f7fb;--paper:#fff;--ink:#202b3c;--muted:#778397;--line:#e7ebf1;--blue:#3978ee;--pale:#edf3ff;--green:#15966b;--red:#d95555;--shadow:0 8px 26px #2436530b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:#fff;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;gap:25px}.brand{font-size:18px;font-weight:850;display:flex;align-items:center;gap:10px;padding:0 9px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#5793ff,#2862d5);color:white;display:grid;place-items:center}.navtitle{font-size:10px;letter-spacing:1.3px;color:#a1aab7;font-weight:800;padding:0 11px;margin-bottom:7px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:9px;color:#697689;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:var(--pale);color:var(--blue);font-weight:750}.ni{width:18px;text-align:center}.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:15px 10px;color:var(--muted);font-size:11px}.main{min-width:0}.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.top strong{font-size:15px}.user{background:#e9f0ff;color:#3978ee;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:800}.content{padding:28px 30px;max-width:1500px;margin:auto}.heading{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:22px}.eyebrow{color:var(--blue);font-size:10px;font-weight:850;letter-spacing:1.3px}.heading h1{font-size:27px;letter-spacing:-.8px;margin:5px 0}.sub{color:var(--muted);margin:0}.btn{border:1px solid var(--line);background:#fff;color:#536174;border-radius:9px;padding:9px 13px;font-weight:700}.btn:hover{background:#f7f9fc}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.green{background:var(--green);border-color:var(--green);color:#fff}.btn.danger{color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:15px 17px}.stat small{color:var(--muted)}.stat b{display:block;font-size:23px;margin-top:4px}.panel{overflow:hidden;margin-bottom:16px}.ph{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.ph h2{font-size:15px;margin:0}.pb{padding:17px 18px}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{padding:17px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer}.tile:hover{border-color:#b9ceff;background:#fbfcff}.tile .emoji{font-size:22px;margin-bottom:9px}.tile b{display:block}.tile small{color:var(--muted)}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:12px;font-weight:750;color:#5d6a7d}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:10px 11px;outline:none;width:100%;background:#fff}.field textarea{min-height:70px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:550px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #eff1f5}th{font-size:11px;color:var(--muted);font-weight:800}td{font-size:13px}.pill{display:inline-block;border-radius:30px;background:#eff3f8;color:#657286;padding:4px 8px;font-size:10px;font-weight:800}.pill.good{background:#e8f7f0;color:#13855e}.empty{text-align:center;color:var(--muted);padding:35px}.qbox{border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}.qbox input{margin:4px}.qhead{display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px}.option{display:flex;align-items:center;gap:8px;margin:6px 0}.option input[type=text]{flex:1;min-width:0;padding:8px;border:1px solid var(--line);border-radius:7px}.scanner{background:#121a27;border-radius:12px;overflow:hidden;position:relative;min-height:280px;height: min(62vh,480px);display:grid;place-items:center;color:white}.scanner video{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;background:#121a27;z-index:1}.scanner canvas{display:none}.scanner #camPlaceholder{position:absolute;z-index:2;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#c9d2e0;pointer-events:none}.scanner #camPlaceholder.hide{display:none!important}.scanoverlay{z-index:3}.scanoverlay{position:absolute;inset:15px;border:2px solid #ffffff99;border-radius:12px;pointer-events:none}.scanstatus{font-size:12px;color:var(--muted);margin-top:9px}.answerbuttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.answerbuttons button{padding:13px;border:1px solid var(--line);background:#fff;border-radius:9px;font-weight:850}.answerbuttons button.chosen{background:var(--pale);border-color:var(--blue);color:var(--blue)}.modalback{display:none;position:fixed;inset:0;background:#17233780;z-index:50;align-items:center;justify-content:center;padding:15px}.modalback.show{display:flex}.modal{background:#fff;border-radius:15px;width:min(760px,100%);max-height:92vh;overflow:auto}.mh,.mf{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.mf{border:0;border-top:1px solid var(--line);justify-content:flex-end;gap:8px}.mb{padding:19px 20px}.mh h2{font-size:17px;margin:0}.close{border:0;border-radius:7px;padding:7px 10px}.cardgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.studentcard{border:2px solid #222;border-radius:10px;padding:10px;text-align:center;background:white;color:#111;break-inside:avoid}.studentcard .qr{display:flex;justify-content:center;margin:7px auto}.studentcard .sid{font-weight:900;font-size:12px}.orientmarker{height:18px;display:flex;justify-content:center;align-items:center}.redmark{display:block;width:16px;height:16px;border-radius:50%;background:#ed2929;border:2px solid #8b0000;box-shadow:0 0 0 2px #fff}.studentcard .orient{display:flex;justify-content:space-around;font-size:10px;font-weight:900;margin-top:7px}.studentcard .rotate{font-size:8px;color:#555;margin-top:3px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202b3c;color:white;padding:11px 16px;border-radius:9px;display:none;z-index:60}.toast.show{display:block}.muted{color:var(--muted)}.hide{display:none!important}
-@media(max-width:950px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.app{grid-template-columns:1fr}.side{display:none}.top{padding:0 15px}.content{padding:20px 14px}.heading{display:block}.heading .actions{margin-top:13px}.grid3{grid-template-columns:repeat(2,1fr)}.cardgrid{grid-template-columns:repeat(2,1fr)}}
-@media print{body{background:white}.side,.top,.content,.modalback,.no-print{display:none!important}#printArea{display:block!important}.cardgrid{grid-template-columns:repeat(2,1fr);gap:10mm}.studentcard{height:75mm;display:flex;flex-direction:column;justify-content:center}.studentcard .qr canvas{width:110px!important;height:110px!important}}
+<html lang="en">
 
-/* ===== Responsive layer: phone, tablet, desktop ===== */
-html{-webkit-text-size-adjust:100%}
-button,.tile,.nav button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.app{min-height:100vh;min-height:100dvh}
-.side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto}
-.top{position:sticky;top:0;z-index:4}
-.topleft{display:flex;align-items:center;gap:10px}
-.minilogo{display:none;width:30px;height:30px;border-radius:10px}
-.bottomnav{display:none}
-.tablewrap{-webkit-overflow-scrolling:touch}
-.field input,.field select,.field textarea{min-height:40px}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media(min-width:1100px){.content{padding:32px 40px}}
-@media(max-width:950px){.side{width:auto}.app{grid-template-columns:210px 1fr}.content{padding:24px 20px}.top{padding:0 20px}}
-@media(max-width:700px){
- body{font-size:15px;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
- .app{display:block}
- .top{height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0}
- .minilogo{display:grid}
- .content{padding:16px 14px 24px}
- .heading{margin-bottom:16px}
- .heading h1{font-size:22px;margin:3px 0}
- .heading .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .stats{gap:10px}.stat{padding:12px 14px}.stat b{font-size:20px}
- body:not([data-page=dashboard]) .stats{display:none}
- .panel{margin-bottom:14px}.ph{padding:13px 14px;flex-wrap:wrap}.pb{padding:14px}
- .btn{min-height:44px;padding:10px 14px}
- .ph .btn{min-height:40px}
- .actions .btn{flex:1 1 auto}
- .field input,.field select,.field textarea,.option input[type=text]{font-size:16px;min-height:46px}
- .field textarea{min-height:90px}
- .row{flex-direction:column;align-items:stretch;gap:0}.row>*{flex:none}
- .option{gap:10px}.option input[type=radio]{width:22px;height:22px;flex:none}
- .qbox input[type=checkbox],.mb input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin-right:8px}
- .tile{padding:14px}
- table{min-width:460px}th,td{padding:10px 11px}
- .answerbuttons{gap:8px}.answerbuttons button{min-height:54px;font-size:17px}
- .scanner{min-height:240px}.scanner video{max-height:60vh}
- #camPlaceholder{padding:20px;text-align:center;color:#c9d2e0}
- .qhead{flex-wrap:wrap;gap:6px}
- /* modal becomes a bottom sheet */
- .modalback{align-items:flex-end;padding:0}
- .modal{width:100%;max-height:92vh;max-height:92dvh;border-radius:18px 18px 0 0;display:flex;flex-direction:column}
- .mb{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;padding:16px}
- .mh,.mf{padding:14px 16px;flex:none}
- .mf{padding-bottom:calc(14px + env(safe-area-inset-bottom));position:sticky;bottom:0;background:#fff}
- .mf .btn{flex:1}
- .close{min-width:44px;min-height:44px}
- /* bottom tab bar */
- .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));overflow-x:auto;box-shadow:0 -4px 18px #2436530f}
- .bottomnav button{flex:1 1 0;min-width:48px;border:0;background:transparent;color:#7a8698;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;font-size:10px;font-weight:700}
- .bottomnav .ni{font-size:19px;line-height:1.1}
- .bottomnav button.active{color:var(--blue);background:var(--pale)}
- .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px);text-align:center}
-}
-@media(max-width:380px){.cardgrid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.heading .actions{grid-template-columns:1fr}}
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Classroom — Assessment</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --paper: #fff;
+            --ink: #202b3c;
+            --muted: #778397;
+            --line: #e7ebf1;
+            --blue: #3978ee;
+            --pale: #edf3ff;
+            --green: #15966b;
+            --red: #d95555;
+            --shadow: 0 8px 26px #2436530b
+        }
 
-/* ===== Fit-to-screen on phones ===== */
-html,body{max-width:100%;overflow-x:hidden}
-img,video,canvas,svg{max-width:100%}
-.main,.content,.panel,.pb,.grid2>*{min-width:0}
-td,.tile b,.tile small,.qbox{overflow-wrap:anywhere}
-@media(max-width:700px){
- .pill{white-space:normal;word-break:break-word}
- .tablewrap{overflow:visible}
- table{min-width:0;width:100%;display:block}
- thead{display:none}
- tbody{display:block}
- tr{display:block;border:1px solid var(--line);border-radius:11px;margin:10px 12px;padding:4px 12px;background:#fff}
- .pb tr{margin:10px 0}
- td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px dashed #eaeef4;padding:9px 0;text-align:right;font-size:14px}
- tr>td:last-child{border-bottom:0}
- td::before{content:attr(data-label);font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.6px;text-align:left;flex:none;padding-top:3px}
- td[data-label=""]::before,td:not([data-label])::before{content:none}
- td[data-label=""]{justify-content:flex-end}
- td[data-label=""] .btn{width:100%}
- tr>td:first-child:not(.empty){display:block;text-align:left;font-weight:700}
- tr>td:first-child:not(.empty)::before{display:block;margin-bottom:3px}
- td.empty{display:block;text-align:center;padding:26px 8px}
- tr:has(td.empty){border:0;padding:0}
- .answerbuttons button{padding:10px 0}
- .studentcard{padding:8px}.studentcard .sid{font-size:11px;word-break:break-word}
- .option input[type=text]{min-width:0;width:100%}
- .heading .actions .btn{width:100%}
- .actions .btn{min-width:0}
- .live-actions,.panel .actions{width:100%}
-}
+        * {
+            box-sizing: border-box
+        }
 
-/* ===== Full-screen camera scanner (sits above the app) ===== */
-.camoverlay{display:none;position:fixed;inset:0;z-index:100;background:#0b111b;color:#fff;flex-direction:column}
-.camoverlay.show{display:flex}
-.camtop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#0b111bcc}
-.camtop b{font-size:15px}
-.camclose{border:0;background:#ffffff22;color:#fff;border-radius:9px;padding:10px 14px;font-weight:800}
-.camstage{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
-.camstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-.camframe{position:absolute;left:50%;top:50%;width:min(72vw,360px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:18px;box-shadow:0 0 0 100vmax #0006;pointer-events:none}
-.camframe.hit{border-color:#2fd38a}
-.cammsg{position:absolute;left:12px;right:12px;bottom:12px;background:#0b111bd9;border-radius:11px;padding:11px 13px;font-size:13px;text-align:center}
-.cambar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#0b111bcc}
-.cambar .btn{background:#ffffff18;color:#fff;border-color:#ffffff33}
-.cambar .count{font-size:12px;color:#c9d2e0;flex-basis:100%;text-align:center}
-.camlast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#13855e;color:#fff;font-weight:800;border-radius:30px;padding:7px 15px;font-size:14px;display:none;white-space:nowrap}
-.camlast.show{display:block}
-body.modal-open{overflow:hidden}
-@media(max-width:700px){body.modal-open .bottomnav{display:none}.modalback{height:100vh;height:100dvh}.modal{max-height:calc(100dvh - 24px)}.mf{box-shadow:0 -4px 14px #2436530f;z-index:2}}
-@media print{.bottomnav{display:none!important}body{padding:0!important}}
-</style></head>
-<body data-page="dashboard">
-<div class="app">
-<aside class="side"><div class="brand"><div class="logo">C</div>Classroom</div>
-<div><div class="navtitle">TEACHING</div><nav class="nav">
-<button class="active" data-page="dashboard"><span class="ni">▦</span>Dashboard</button><button data-page="library"><span class="ni">▤</span>Question library</button><button data-page="classes"><span class="ni">♙</span>Classes & students</button><button data-page="cards"><span class="ni">▧</span>Answer cards</button><button data-page="exams"><span class="ni">☷</span>Exams</button><button data-page="live"><span class="ni">◉</span>Live scanner</button></nav></div>
-<div><div class="navtitle">ANALYSIS</div><nav class="nav"><button data-page="reports"><span class="ni">▥</span>Reports</button></nav></div>
-<div class="sidefoot">Classroom Assessment<br><span>Local prototype · data stays in this browser</span></div></aside>
-<main class="main"><header class="top"><div class="topleft"><div class="logo minilogo">C</div><strong id="topTitle">Dashboard</strong></div><div class="user">T</div></header><div class="content">
-<div class="heading"><div><div class="eyebrow">CLASSROOM ASSESSMENT</div><h1 id="title">Dashboard</h1><p class="sub" id="subtitle">Create questions, run classroom exams and review results.</p></div><div class="actions"><button class="btn" onclick="openQuestion()">＋ Question</button><button class="btn primary" onclick="openExam()">＋ Create exam</button></div></div>
-<div class="stats"><div class="stat"><small>Classes</small><b id="statClasses">0</b></div><div class="stat"><small>Students</small><b id="statStudents">0</b></div><div class="stat"><small>Question sets</small><b id="statSets">0</b></div><div class="stat"><small>Completed exams</small><b id="statExams">0</b></div></div>
-<div id="view"></div>
-</div></main></div>
-<nav class="bottomnav" aria-label="Main navigation">
-<button class="active" data-page="dashboard"><span class="ni">▦</span><span>Home</span></button>
-<button data-page="library"><span class="ni">▤</span><span>Library</span></button>
-<button data-page="classes"><span class="ni">♙</span><span>Classes</span></button>
-<button data-page="cards"><span class="ni">▧</span><span>Cards</span></button>
-<button data-page="exams"><span class="ni">☷</span><span>Exams</span></button>
-<button data-page="live"><span class="ni">◉</span><span>Scan</span></button>
-<button data-page="reports"><span class="ni">▥</span><span>Reports</span></button>
-</nav>
-<div class="modalback" id="modal"><div class="modal"><div class="mh"><h2 id="modalTitle">Create</h2><button class="close" onclick="closeModal()">✕</button></div><div class="mb" id="modalBody"></div><div class="mf"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="modalSave">Save</button></div></div></div>
-<div class="camoverlay" id="camOverlay" role="dialog" aria-label="Camera scanner">
-<div class="camtop"><b id="camTitle">Scan answer cards</b><button class="camclose" id="camClose">✕ Close</button></div>
-<div class="camstage"><video id="camVideo" playsinline muted autoplay></video><div class="camframe" id="camFrame"></div><div class="camlast" id="camLast"></div><div class="cammsg" id="camMsg">Starting camera…</div></div>
-<div class="cambar"><button class="btn" id="camPrev">←</button><button class="btn" id="camNext">Next question →</button><button class="btn" id="camFlip">🔄 Flip camera</button><label class="btn" style="cursor:pointer">📸 Scan from photo<input type="file" id="camFile" accept="image/*" capture="environment" hidden></label><button class="btn" id="camRetry">↻ Retry camera</button><div class="count" id="camCount"></div><div class="count" id="camDiag" style="font-size:11px;opacity:.8"></div></div>
-</div>
-<div id="printArea" class="hide"></div><div class="toast" id="toast"></div>
-<script>
-const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,10),stamp=()=>Date.now();
-let db=JSON.parse(localStorage.getItem('classroom_assess_v1')||'null')||{classes:[{id:'c1',name:'Class 8 - A',subject:'General',students:[{id:'ST001',name:'Aarav'},{id:'ST002',name:'Diya'},{id:'ST003',name:'Kavin'},{id:'ST004',name:'Meera'}]}],questions:[{id:'q1',text:'Which is the largest planet?',options:['Earth','Jupiter','Mars','Venus'],answer:1,subject:'Science',topic:'Solar System'},{id:'q2',text:'What is 12 × 8?',options:['86','92','96','108'],answer:2,subject:'Mathematics',topic:'Multiplication'}],exams:[],results:[]};
-let page='dashboard',activeExam=null,scanStream=null,scanLoop=null,selectedAnswer='A',liveResponses={};
-db.questions.forEach(q=>{if(!q.classId||!db.classes.some(c=>c.id===q.classId))q.classId=db.classes[0]?.id||''});
-let libClass=db.classes[0]?.id||'';
-function persist(){localStorage.setItem('classroom_assess_v1',JSON.stringify(db));stats()}
-function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function notify(s){$('#toast').textContent=s;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2200)}
-function stats(){$('#statClasses').textContent=db.classes.length;$('#statStudents').textContent=db.classes.reduce((n,c)=>n+c.students.length,0);$('#statSets').textContent=db.questions.length;$('#statExams').textContent=db.results.length}
-function go(p){stopCamera();page=p;document.body.dataset.page=p;window.scrollTo(0,0);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let names={dashboard:'Dashboard',library:'Question library',classes:'Classes & students',cards:'Answer cards',exams:'Exams',live:'Live scanner',reports:'Reports'};$('#title').textContent=names[p];$('#topTitle').textContent=names[p];$('#subtitle').textContent=({dashboard:'Create questions, run classroom exams and review results.',library:'Build and organize your classroom question bank.',classes:'Manage class lists and student card IDs.',cards:'Create printable, uniquely assigned student answer cards.',exams:'Prepare assessments and launch a live session.',live:'Scan student response cards with a phone or computer camera.',reports:'Review student-wise marks and export your results.'})[p];render()}
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
-function render(){stats();let v=$('#view');if(page==='dashboard')v.innerHTML=dashboard();if(page==='library')v.innerHTML=library();if(page==='classes')v.innerHTML=classesView();if(page==='cards')v.innerHTML=cardsView();if(page==='exams')v.innerHTML=examsView();if(page==='live')v.innerHTML=liveView();if(page==='reports')v.innerHTML=reportsView();bindView()}
-function dashboard(){let recent=db.results.slice(-5).reverse();return `<div class="grid2"><section class="panel"><div class="ph"><h2>Quick actions</h2></div><div class="pb grid3"><div class="tile" onclick="go('library')"><div class="emoji">📚</div><b>Question bank</b><small>Create MCQs</small></div><div class="tile" onclick="go('classes')"><div class="emoji">👩‍🎓</div><b>Manage class</b><small>Add students</small></div><div class="tile" onclick="go('cards')"><div class="emoji">▧</div><b>Print cards</b><small>Student response cards</small></div><div class="tile" onclick="openExam()"><div class="emoji">📝</div><b>New exam</b><small>Prepare a quiz</small></div><div class="tile" onclick="go('live')"><div class="emoji">📷</div><b>Scan answers</b><small>Camera scanner</small></div><div class="tile" onclick="go('reports')"><div class="emoji">📊</div><b>Reports</b><small>Marks & exports</small></div></div></section><section class="panel"><div class="ph"><h2>Recent results</h2><button class="btn" onclick="go('reports')">View all</button></div><div class="pb">${recent.length?recent.map(r=>`<p><b>${safe(r.examName)}</b><br><small class="muted">${safe(r.className)} · ${r.date} · ${r.records.length} students</small></p>`).join(''):'<div class="empty">No exams completed yet.</div>'}</div></section></div>`}
-function library(){let list=db.questions.filter(q=>!libClass||q.classId===libClass),cn=id=>safe(db.classes.find(c=>c.id===id)?.name||'—');return `<div class="panel"><div class="ph"><h2>Question bank</h2><button class="btn primary" onclick="openQuestion()">＋ Add question</button></div><div class="pb" style="padding-bottom:0"><div class="field" style="max-width:340px"><label>Show questions for class</label><select onchange="libClass=this.value;render()"><option value="" ${!libClass?'selected':''}>All classes</option>${db.classes.map(c=>`<option value="${c.id}" ${c.id===libClass?'selected':''}>${safe(c.name)} (${db.questions.filter(q=>q.classId===c.id).length})</option>`).join('')}</select></div></div><div class="tablewrap"><table><thead><tr><th>QUESTION</th><th>CLASS</th><th>SUBJECT</th><th>TOPIC</th><th>ANSWER</th><th></th></tr></thead><tbody>${list.map(q=>`<tr><td>${safe(q.text)}</td><td><span class="pill">${cn(q.classId)}</span></td><td>${safe(q.subject)}</td><td>${safe(q.topic)}</td><td><span class="pill good">${'ABCD'[q.answer]}</span></td><td><button class="btn danger" onclick="deleteQuestion('${q.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No questions for this class yet. Tap “＋ Add question”.</td></tr>'}</tbody></table></div></div>`}
-function classesView(){return `<div class="grid2"><section class="panel"><div class="ph"><h2>Classes</h2><button class="btn primary" onclick="openClass()">＋ New class</button></div><div class="pb">${db.classes.map(c=>`<div class="tile" style="margin-bottom:9px" onclick="selectClass('${c.id}')"><b>${safe(c.name)}</b><small>${safe(c.subject)} · ${c.students.length} students</small></div>`).join('')||'<div class="empty">Create your first class.</div>'}</div></section><section class="panel"><div class="ph"><h2>Students</h2><button class="btn" onclick="openStudent()">＋ Add student</button></div><div class="pb" id="studentList">${studentTable()}</div></section></div>`}
-let currentClass=db.classes[0]?.id||null;
-function studentTable(){let c=db.classes.find(x=>x.id===currentClass);return c?`<div class="field"><label>Selected class</label><select id="classSelect">${db.classes.map(x=>`<option value="${x.id}" ${x.id===currentClass?'selected':''}>${safe(x.name)}</option>`)}</select></div><div class="tablewrap"><table><thead><tr><th>STUDENT</th><th>CARD ID</th></tr></thead><tbody>${c.students.map(s=>`<tr><td>${safe(s.name)}</td><td><span class="pill">${safe(s.id)}</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Create a class first.</div>'}
-function selectClass(id){currentClass=id;$('#studentList').innerHTML=studentTable();$('#classSelect').onchange=e=>selectClass(e.target.value)}
-function cardsView(){return `<div class="panel"><div class="ph"><h2>Printable answer cards</h2><button class="btn primary" onclick="printCards()">Print cards / Save PDF</button></div><div class="pb"><p class="muted">Each card is assigned to one student. Students rotate the card so the selected answer letter is at the top. The red marker indicates the card's physical top; the QR identifies the student.</p><div class="field"><label>Class</label><select id="cardClass">${db.classes.map(c=>`<option value="${c.id}">${safe(c.name)}</option>`).join('')}</select></div><div class="cardgrid" id="cardPreview"></div></div></div>`}
-function examsView(){return `<div class="panel"><div class="ph"><h2>Exam library</h2><button class="btn primary" onclick="openExam()">＋ Create exam</button></div><div class="tablewrap"><table><thead><tr><th>EXAM</th><th>CLASS</th><th>QUESTIONS</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>${db.exams.map(e=>`<tr><td><b>${safe(e.name)}</b></td><td>${safe(db.classes.find(c=>c.id===e.classId)?.name||'Class removed')}</td><td>${e.questionIds.length}</td><td><span class="pill">${e.status||'Ready'}</span></td><td><button class="btn primary" onclick="launchExam('${e.id}')">Start live</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No exams created yet.</td></tr>'}</tbody></table></div></div>`}
-function liveView(){let e=db.exams.find(x=>x.id===activeExam);return `<div class="grid2"><section class="panel"><div class="ph"><h2>Live classroom scanner</h2><span class="pill ${e?'good':''}">${e?'SESSION ACTIVE':'NO ACTIVE SESSION'}</span></div><div class="pb">${e?`<h3>${safe(e.name)}</h3><p class="muted">Question ${e.current+1} of ${e.questionIds.length}</p><div class="qbox"><b>${safe(getQ(e.questionIds[e.current])?.text||'Exam completed')}</b><div class="answerbuttons" style="margin-top:12px">${['A','B','C','D'].map(a=>`<button class="${selectedAnswer===a?'chosen':''}" onclick="selectedAnswer='${a}';this.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('chosen'));this.classList.add('chosen')">${a}</button>`).join('')}</div></div><div class="actions"><button class="btn" onclick="previousQuestion()">← Previous</button><button class="btn primary" onclick="nextQuestion()">Next question →</button><button class="btn green" onclick="finishExam()">Finish exam</button></div>`:`<div class="empty">Choose an exam and press Start live to begin.</div><button class="btn primary" onclick="go('exams')">Open exams</button>`}</div></section><section class="panel"><div class="ph"><h2>Camera scan</h2></div><div class="pb"><div class="scanner" id="camLaunch" style="cursor:pointer"><div id="camPlaceholder" style="pointer-events:none">📷 Tap “Open camera scanner” to scan student QR cards<br><small>The camera opens full-screen above the app</small></div></div><div class="actions" style="margin-top:10px"><button class="btn primary" id="startCam">📷 Open camera scanner</button></div><p class="scanstatus" id="scanStatus">Opens a full-screen scanner. QR identity and red orientation-marker recognition are enabled. Keep the full card visible.</p><div class="field" style="margin-top:12px"><label>Manual response fallback</label><select id="manualStudent"><option value="">Select student</option>${(db.classes.find(c=>c.id===e?.classId)?.students||[]).map(s=>`<option value="${s.id}">${safe(s.name)} (${s.id})</option>`).join('')}</select></div><div class="answerbuttons">${['A','B','C','D'].map(a=>`<button onclick="selectedAnswer='${a}';this.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('chosen'));this.classList.add('chosen')" class="${selectedAnswer===a?'chosen':''}">${a}</button>`).join('')}</div><button class="btn primary" style="width:100%;margin-top:9px" onclick="recordManual()">Record response</button></div></section></div><section class="panel"><div class="ph"><h2>Responses captured</h2><span class="pill">${Object.keys(liveResponses).length} students</span></div><div class="pb">${Object.entries(liveResponses).map(([id,a])=>`<span class="pill good" style="margin:3px">${safe(id)} · ${a}</span>`).join('')||'<span class="muted">No responses captured for this question yet.</span>'}</div></section>`}
-function reportsView(){return `<div class="panel"><div class="ph"><h2>Exam results</h2><div class="actions"><button class="btn" onclick="exportAllCSV()">Export CSV</button><button class="btn primary" onclick="exportAllExcel()">Export Excel</button></div></div><div class="tablewrap"><table><thead><tr><th>EXAM</th><th>CLASS</th><th>DATE</th><th>STUDENTS</th><th>AVERAGE</th><th>EXPORT</th></tr></thead><tbody>${db.results.map((r,i)=>`<tr><td>${safe(r.examName)}</td><td>${safe(r.className)}</td><td>${r.date}</td><td>${r.records.length}</td><td>${r.average}%</td><td><button class="btn" onclick="exportResult(${i})">Excel</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No results available. Complete an exam to see reports.</td></tr>'}</tbody></table></div></div>`}
-function bindView(){if($('#classSelect'))$('#classSelect').onchange=e=>selectClass(e.target.value);if($('#cardClass')){updateCardPreview();$('#cardClass').onchange=updateCardPreview}if($('#startCam'))$('#startCam').onclick=openScanner;if($('#camLaunch'))$('#camLaunch').onclick=openScanner}
-function openModal(title,body,save){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modal').classList.add('show');document.body.classList.add('modal-open');$('#modalBody').scrollTop=0;$('#modalSave').onclick=save}
-function closeModal(){$('#modal').classList.remove('show');document.body.classList.remove('modal-open')}
-function openClass(){openModal('Create class',`<div class="field"><label>Class name</label><input id="className" placeholder="e.g. Class 8 - A"></div><div class="field"><label>Subject / group</label><input id="classSubject" placeholder="e.g. Science"></div>`,()=>{let name=$('#className').value.trim();if(!name)return notify('Enter class name');db.classes.push({id:uid(),name,subject:$('#classSubject').value,students:[]});currentClass=db.classes.at(-1).id;libClass=currentClass;persist();closeModal();render()})}
-function openStudent(){if(!db.classes.length)return notify('Create a class first');openModal('Add student',`<div class="field"><label>Class</label><select id="stuClass">${db.classes.map(c=>`<option value="${c.id}">${safe(c.name)}</option>`)}</select></div><div class="field"><label>Student name</label><input id="stuName" placeholder="Full name"></div><div class="field"><label>Student ID / roll number</label><input id="stuId" placeholder="e.g. 08A01"></div>`,()=>{let c=db.classes.find(c=>c.id===$('#stuClass').value),name=$('#stuName').value.trim(),id=$('#stuId').value.trim();if(!name||!id)return notify('Enter name and student ID');if(c.students.some(s=>s.id===id))return notify('Student ID already exists in this class');c.students.push({id,name});currentClass=c.id;persist();closeModal();render()})}
-function openQuestion(){if(!db.classes.length)return notify('Create a class first');let defC=libClass||db.classes[0].id;openModal('Add multiple-choice question',`<div class="field"><label>Class</label><select id="qClass">${db.classes.map(c=>`<option value="${c.id}" ${c.id===defC?'selected':''}>${safe(c.name)}</option>`).join('')}</select></div><div class="field"><label>Question</label><textarea id="qText" placeholder="Enter the question"></textarea></div><div class="row"><div class="field"><label>Subject</label><input id="qSubject" placeholder="Science"></div><div class="field"><label>Topic / unit</label><input id="qTopic" placeholder="Unit 1"></div></div><label class="muted">Options — choose the correct answer</label><div id="opts">${['A','B','C','D'].map((a,i)=>`<div class="option"><input type="radio" name="correct" value="${i}" ${i===0?'checked':''}><b>${a}</b><input type="text" id="opt${i}" placeholder="Option ${a}"></div>`).join('')}</div>`,()=>{let text=$('#qText').value.trim(),options=[0,1,2,3].map(i=>$('#opt'+i).value.trim()),answer=+$('input[name=correct]:checked').value,classId=$('#qClass').value;if(!text||options.some(x=>!x))return notify('Complete question and all four options');db.questions.push({id:uid(),classId,text,options,answer,subject:$('#qSubject').value,topic:$('#qTopic').value});libClass=classId;persist();closeModal();render();notify('Question added to '+(db.classes.find(c=>c.id===classId)?.name||'class'))})}
-function examQList(cid){let qs=db.questions.filter(q=>q.classId===cid);return qs.length?qs.map(q=>`<label style="display:block;padding:8px;border-bottom:1px solid #eee"><input type="checkbox" name="examQ" value="${q.id}" checked> ${safe(q.text)}</label>`).join(''):'<div class="empty">This class has no questions yet. Add questions to it first.</div>'}
-function openExam(){if(!db.classes.length)return notify('Create a class first');if(!db.questions.length)return notify('Create questions first');let first=libClass||db.classes[0].id;openModal('Create exam',`<div class="field"><label>Exam name</label><input id="examName" placeholder="Unit 1 Assessment"></div><div class="field"><label>Class</label><select id="examClass" onchange="document.getElementById('examQList').innerHTML=examQList(this.value)">${db.classes.map(c=>`<option value="${c.id}" ${c.id===first?'selected':''}>${safe(c.name)}</option>`).join('')}</select></div><div class="field"><label>Select questions (from this class)</label><div id="examQList" style="max-height:220px;overflow:auto">${examQList(first)}</div></div>`,()=>{let name=$('#examName').value.trim(),ids=[...document.querySelectorAll('input[name=examQ]:checked')].map(x=>x.value);if(!name||!ids.length)return notify('Enter exam name and choose questions');db.exams.push({id:uid(),name,classId:$('#examClass').value,questionIds:ids,status:'Ready',current:0});persist();closeModal();go('exams')})}
-function getQ(id){return db.questions.find(q=>q.id===id)}
-function launchExam(id){let e=db.exams.find(x=>x.id===id);if(!e)return;e.status='Live';e.current=0;activeExam=id;liveResponses={};persist();go('live')}
-function recordManual(){let id=$('#manualStudent')?.value;if(!id)return notify('Select a student');if(!activeExam)return notify('Start an exam first');liveResponses[id]=selectedAnswer;notify('Response recorded');render()}
-function previousQuestion(){let e=db.exams.find(x=>x.id===activeExam);if(e&&e.current>0)e.current--;liveResponses={};render()}
-function nextQuestion(){let e=db.exams.find(x=>x.id===activeExam);if(!e)return;if(e.current<e.questionIds.length-1)e.current++;else notify('Last question — finish the exam');liveResponses={};render()}
-function finishExam(){let e=db.exams.find(x=>x.id===activeExam);if(!e)return;let c=db.classes.find(x=>x.id===e.classId),records=(c?.students||[]).map(s=>({studentId:s.id,name:s.name,answers:{},score:0,total:e.questionIds.length}));records.forEach(r=>{let n=0;e.questionIds.forEach((qid,i)=>{let q=getQ(qid);let ans=liveResponses[r.studentId];if(ans&&'ABCD'[q.answer]===ans)n++});r.score=n});let average=records.length?Math.round(records.reduce((n,r)=>n+r.score,0)/records.length/e.questionIds.length*100):0;db.results.push({examId:e.id,examName:e.name,className:c?.name||'',date:new Date().toLocaleDateString(),average,records});e.status='Completed';persist();activeExam=null;liveResponses={};stopCamera();go('reports');notify('Exam results saved')}
-function updateCardPreview(){let c=db.classes.find(x=>x.id===$('#cardClass').value);if(!c)return;let el=$('#cardPreview');el.innerHTML='';c.students.forEach(s=>{let card=document.createElement('div');card.className='studentcard';card.innerHTML=`<div style="font-size:10px;font-weight:900;letter-spacing:1px">CLASSROOM RESPONSE CARD</div><div class="sid">${safe(s.name)} · ${safe(s.id)}</div><div class="orientmarker" aria-label="Orientation marker"><span class="redmark"></span></div><div class="qr"></div><div class="orient"><span>A ▲</span><span>B ▲</span><span>C ▲</span><span>D ▲</span></div><div class="rotate">Turn the card so the chosen letter is at the TOP.<br>Keep the red marker at the top edge.</div>`;el.append(card);new QRCode(card.querySelector('.qr'),{text:'CLASSROOM:'+s.id,width:130,height:130,correctLevel:QRCode.CorrectLevel.M})})}
-function printCards(){updateCardPreview();$('#printArea').innerHTML=$('#cardPreview').outerHTML;window.print()}
-let lastAutoScan={key:'',time:0},facing='environment',camCanvas=document.createElement('canvas'),camBusy=false;
-function openScanner(){
-  lastAutoScan={key:'',time:0};
-  $('#camOverlay').classList.add('show');document.body.classList.add('modal-open');
-  updateCamCount();startCamera();
-}
-function updateCamCount(){
-  let e=db.exams.find(x=>x.id===activeExam),n=Object.keys(liveResponses).length;
-  $('#camCount').textContent=e?('Question '+(e.current+1)+' of '+e.questionIds.length+' · '+n+' response'+(n===1?'':'s')+' captured'):'No active exam — scans will only identify students (not recorded).';
-}
-function camMsg(t){$('#camMsg').textContent=t}
-function stopStream(){
-  if(scanLoop)clearInterval(scanLoop);scanLoop=null;
-  if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;
-  let v=$('#camVideo');if(v){try{v.pause()}catch(_){}v.srcObject=null}
-}
-function stopCamera(){
-  stopStream();
-  let o=$('#camOverlay');if(o)o.classList.remove('show');
-  if(!$('#modal').classList.contains('show'))document.body.classList.remove('modal-open');
-}
-function closeScanner(){stopCamera();if(page==='live')render()}
-async function camDiagnose(extra){
-  let parts=[];
-  parts.push('https:'+(location.protocol==='https:'||location.hostname==='localhost'?'ok':'NO'));
-  parts.push('secure:'+(window.isSecureContext?'ok':'NO'));
-  parts.push('iframe:'+(window.top!==window.self?'YES':'no'));
-  parts.push('api:'+(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?'ok':'MISSING'));
-  try{if(navigator.permissions){let r=await navigator.permissions.query({name:'camera'});parts.push('permission:'+r.state)}}catch(_){}
-  try{let d=await navigator.mediaDevices.enumerateDevices();parts.push('cameras:'+d.filter(x=>x.kind==='videoinput').length)}catch(_){}
-  if(extra)parts.push(extra);
-  let el=$('#camDiag');if(el)el.textContent=parts.join(' · ');
-}
-async function startCamera(){
-  const video=$('#camVideo');
-  stopStream();
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    camDiagnose('no-getUserMedia');
-    camMsg('Live camera is not available here (needs HTTPS / localhost, and not file:// or an in-app browser). Use “Scan from photo” below to take a picture of the card instead.');
-    return;
-  }
-  camMsg('Requesting camera permission…');
-  try{
-    let stream=null,tries=[
-      {video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false},
-      {video:{facingMode:facing},audio:false},
-      {video:true,audio:false}
-    ],lastErr;
-    for(const c of tries){try{stream=await navigator.mediaDevices.getUserMedia(c);break}catch(err){lastErr=err;if(err.name==='NotAllowedError'||err.name==='SecurityError')break}}
-    if(!stream)throw lastErr||new Error('No stream');
-    scanStream=stream;
-    video.muted=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.srcObject=stream;
-    await new Promise(r=>{if(video.readyState>=2)return r();video.onloadedmetadata=()=>r();setTimeout(r,2000)});
-    await video.play();
-    camMsg('Point the camera at a student QR card. Keep the QR and red marker in view.');
-    scanLoop=setInterval(scanFrame,200);
-    let tr=stream.getVideoTracks()[0];camDiagnose('track:'+(tr?tr.readyState:'none'));
-    setTimeout(()=>{if(scanStream===stream&&!video.videoWidth)camMsg('Camera opened but no picture is arriving. Close other apps using the camera, tap Flip camera, or use “Scan from photo”.')},2500);
-  }catch(e){
-    stopStream();
-    const m={
-      NotAllowedError:'Camera permission was blocked. Allow camera for this site (lock icon in the address bar), or open the app in its own browser tab — embedded previews block the camera. You can still use “Scan from photo”.',
-      SecurityError:'Camera is blocked by the page’s security settings. Open the app in a normal browser tab over HTTPS, or use “Scan from photo”.',
-      NotFoundError:'No camera found on this device. Use “Scan from photo” instead.',
-      NotReadableError:'The camera is busy in another app. Close other apps using it, then tap Retry.',
-      OverconstrainedError:'That camera is unavailable. Tap Flip camera or Retry.'
-    };
-    camMsg('Camera error ['+(e.name||'unknown')+']: '+(m[e.name]||e.message||'Unable to start camera.'));camDiagnose('error:'+(e.name||'unknown'));
-  }
-}
-function flashHit(txt){
-  let f=$('#camFrame'),l=$('#camLast');f.classList.add('hit');l.textContent=txt;l.classList.add('show');
-  clearTimeout(flashHit.t);flashHit.t=setTimeout(()=>{f.classList.remove('hit');l.classList.remove('show')},1400);
-}
-function decodeImageData(d){
-  let code=jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'});
-  if(!code)return false;
-  if(!code.data.startsWith('CLASSROOM:')){camMsg('A QR code was found, but it is not a classroom response card.');return false}
-  let id=code.data.slice(10);
-  let pts=[code.location.topLeftCorner,code.location.topRightCorner,code.location.bottomRightCorner,code.location.bottomLeftCorner];
-  let cx=pts.reduce((a,p)=>a+p.x,0)/4,cy=pts.reduce((a,p)=>a+p.y,0)/4;
-  let sel=$('#manualStudent');if(sel&&[...sel.options].some(o=>o.value===id))sel.value=id;
-  let red=findRedMarker(d,cx,cy);
-  if(!red){flashHit('Student '+id);camMsg('Student '+id+' identified. Red orientation marker not found — show the whole card.');return true}
-  let angle=Math.atan2(-(red.y-cy),red.x-cx)*180/Math.PI,answer;
-  if(angle>=45&&angle<135)answer='A';else if(angle>=-45&&angle<45)answer='B';else if(angle>=-135&&angle<-45)answer='C';else answer='D';
-  flashHit(id+' → '+answer);
-  let e=db.exams.find(x=>x.id===activeExam),now=Date.now();
-  if(!e){camMsg('Detected '+id+' · Answer '+answer+' (no active exam, not recorded)');return true}
-  if(liveResponses[id]!==answer&&now-lastAutoScan.time>800){
-    liveResponses[id]=answer;lastAutoScan={key:id+':'+answer,time:now};
-    try{navigator.vibrate&&navigator.vibrate(40)}catch(_){}
-    let q=getQ(e.questionIds[e.current]),correct=q?'ABCD'[q.answer]:'';
-    camMsg('Captured '+id+' · '+answer+(correct?(answer===correct?' · Correct':' · Recorded'):''));
-    updateCamCount();
-  }else camMsg('Detected '+id+' · Answer '+answer+' · already recorded');
-  return true;
-}
-function scanFrame(){
-  let v=$('#camVideo');
-  if(camBusy||!v||!v.videoWidth||!window.jsQR)return;
-  camBusy=true;
-  try{
-    let sc=Math.min(1,960/v.videoWidth),w=Math.round(v.videoWidth*sc),h=Math.round(v.videoHeight*sc);
-    camCanvas.width=w;camCanvas.height=h;
-    let ctx=camCanvas.getContext('2d',{willReadFrequently:true});
-    ctx.drawImage(v,0,0,w,h);
-    decodeImageData(ctx.getImageData(0,0,w,h));
-  }catch(err){console.error(err)}
-  camBusy=false;
-}
-function scanPhotoFile(file){
-  if(!file)return;
-  if(!window.jsQR){camMsg('Scanner library did not load. Check your internet connection.');return}
-  camMsg('Reading photo…');
-  let img=new Image(),url=URL.createObjectURL(file);
-  img.onload=()=>{
-    let sc=Math.min(1,1400/Math.max(img.width,img.height)),w=Math.round(img.width*sc),h=Math.round(img.height*sc);
-    camCanvas.width=w;camCanvas.height=h;
-    let ctx=camCanvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
-    URL.revokeObjectURL(url);
-    if(!decodeImageData(ctx.getImageData(0,0,w,h)))camMsg('No QR code found in that photo. Retake it with the whole card in focus and good light.');
-  };
-  img.onerror=()=>{URL.revokeObjectURL(url);camMsg('Could not read that image.')};
-  img.src=url;
-}
-$('#camClose').onclick=closeScanner;
-$('#camRetry').onclick=startCamera;$('#camPrev').onclick=()=>{previousQuestion();updateCamCount()};$('#camNext').onclick=()=>{nextQuestion();lastAutoScan={key:'',time:0};updateCamCount()};
-$('#camFlip').onclick=()=>{facing=facing==='environment'?'user':'environment';startCamera()};
-$('#camFile').onchange=e=>{scanPhotoFile(e.target.files[0]);e.target.value=''};
-function findRedMarker(imageData,cx,cy){let data=imageData.data,w=imageData.width,h=imageData.height;let minX=Math.max(0,Math.floor(cx-w*.42)),maxX=Math.min(w,Math.ceil(cx+w*.42)),minY=Math.max(0,Math.floor(cy-h*.42)),maxY=Math.min(h,Math.ceil(cy+h*.42));let sx=0,sy=0,n=0;for(let y=minY;y<maxY;y+=2){for(let x=minX;x<maxX;x+=2){let i=(y*w+x)*4,r=data[i],g=data[i+1],b=data[i+2];if(r>125&&r>g*1.55&&r>b*1.35&&g<125&&b<125){sx+=x;sy+=y;n++}}}if(n<5)return null;return{x:sx/n,y:sy/n}}
-function deleteQuestion(id){db.questions=db.questions.filter(q=>q.id!==id);persist();render()}
-function exportAllCSV(){let rows=[['Exam','Class','Date','Student ID','Student','Score','Total']];db.results.forEach(r=>r.records.forEach(s=>rows.push([r.examName,r.className,r.date,s.studentId,s.name,s.score,s.total])));download(rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'classroom-results.csv','text/csv')}
-function exportAllExcel(){if(!window.XLSX)return exportAllCSV();let rows=[];db.results.forEach(r=>r.records.forEach(s=>rows.push({Exam:r.examName,Class:r.className,Date:r.date,StudentID:s.studentId,Student:s.name,Score:s.score,Total:s.total,Percentage:Math.round(s.score/s.total*100)})));let wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Results');XLSX.writeFile(wb,'classroom-results.xlsx')}
-function exportResult(i){let r=db.results[i];let rows=r.records.map(s=>({StudentID:s.studentId,Student:s.name,Score:s.score,Total:s.total}));if(window.XLSX){let wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Scores');XLSX.writeFile(wb,r.examName.replace(/\W+/g,'_')+'.xlsx')}else exportAllCSV()}
-function download(text,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},1500)}
-function labelTables(){document.querySelectorAll('#view table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{if(h[i]!==undefined)td.setAttribute('data-label',h[i])}))})}
-new MutationObserver(labelTables).observe($('#view'),{childList:true,subtree:true});
-stats();render();labelTables();
-</script></body></html>
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.45 Inter, system-ui, Segoe UI, sans-serif
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .app {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 245px 1fr
+        }
+
+        .side {
+            background: #fff;
+            border-right: 1px solid var(--line);
+            padding: 22px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: 850;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 9px
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #5793ff, #2862d5);
+            color: white;
+            display: grid;
+            place-items: center
+        }
+
+        .navtitle {
+            font-size: 10px;
+            letter-spacing: 1.3px;
+            color: #a1aab7;
+            font-weight: 800;
+            padding: 0 11px;
+            margin-bottom: 7px
+        }
+
+        .nav {
+            display: grid;
+            gap: 4px
+        }
+
+        .nav button {
+            border: 0;
+            background: transparent;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 9px;
+            color: #697689;
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .nav button:hover,
+        .nav button.active {
+            background: var(--pale);
+            color: var(--blue);
+            font-weight: 750
+        }
+
+        .ni {
+            width: 18px;
+            text-align: center
+        }
+
+        .sidefoot {
+            margin-top: auto;
+            border-top: 1px solid var(--line);
+            padding: 15px 10px;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .main {
+            min-width: 0
+        }
+
+        .top {
+            height: 68px;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px
+        }
+
+        .top strong {
+            font-size: 15px
+        }
+
+        .user {
+            background: #e9f0ff;
+            color: #3978ee;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .content {
+            padding: 28px 30px;
+            max-width: 1500px;
+            margin: auto
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 22px
+        }
+
+        .eyebrow {
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 850;
+            letter-spacing: 1.3px
+        }
+
+        .heading h1 {
+            font-size: 27px;
+            letter-spacing: -.8px;
+            margin: 5px 0
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: 0
+        }
+
+        .btn {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: #536174;
+            border-radius: 9px;
+            padding: 9px 13px;
+            font-weight: 700
+        }
+
+        .btn:hover {
+            background: #f7f9fc
+        }
+
+        .btn.primary {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff
+        }
+
+        .btn.green {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff
+        }
+
+        .btn.danger {
+            color: var(--red)
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            margin-bottom: 18px
+        }
+
+        .stat,
+        .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            box-shadow: var(--shadow)
+        }
+
+        .stat {
+            padding: 15px 17px
+        }
+
+        .stat small {
+            color: var(--muted)
+        }
+
+        .stat b {
+            display: block;
+            font-size: 23px;
+            margin-top: 4px
+        }
+
+        .panel {
+            overflow: hidden;
+            margin-bottom: 16px
+        }
+
+        .ph {
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px
+        }
+
+        .ph h2 {
+            font-size: 15px;
+            margin: 0
+        }
+
+        .pb {
+            padding: 17px 18px
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 16px
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .tile {
+            padding: 17px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            background: #fff;
+            cursor: pointer
+        }
+
+        .tile:hover {
+            border-color: #b9ceff;
+            background: #fbfcff
+        }
+
+        .tile .emoji {
+            font-size: 22px;
+            margin-bottom: 9px
+        }
+
+        .tile b {
+            display: block
+        }
+
+        .tile small {
+            color: var(--muted)
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+            margin-bottom: 12px
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 750;
+            color: #5d6a7d
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 10px 11px;
+            outline: none;
+            width: 100%;
+            background: #fff
+        }
+
+        .field textarea {
+            min-height: 70px
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .row>* {
+            flex: 1
+        }
+
+        .tablewrap {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 11px 13px;
+            border-bottom: 1px solid #eff1f5
+        }
+
+        th {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 800
+        }
+
+        td {
+            font-size: 13px
+        }
+
+        .pill {
+            display: inline-block;
+            border-radius: 30px;
+            background: #eff3f8;
+            color: #657286;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 800
+        }
+
+        .pill.good {
+            background: #e8f7f0;
+            color: #13855e
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 35px
+        }
+
+        .qbox {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 13px;
+            margin: 10px 0
+        }
+
+        .qbox input {
+            margin: 4px
+        }
+
+        .qhead {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            margin-bottom: 8px
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0
+        }
+
+        .option input[type=text] {
+            flex: 1;
+            min-width: 0;
+            padding: 8px;
+            border: 1px solid var(--line);
+            border-radius: 7px
+        }
+
+        .scanner {
+            background: #121a27;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            min-height: 280px;
+            display: grid;
+            place-items: center;
+            color: white
+        }
+
+        .scanner video {
+            width: 100%;
+            max-height: 480px;
+            object-fit: cover
+        }
+
+        .scanner canvas {
+            display: none
+        }
+
+        .scanoverlay {
+            position: absolute;
+            inset: 15px;
+            border: 2px solid #ffffff99;
+            border-radius: 12px;
+            pointer-events: none
+        }
+
+        .scanstatus {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 9px
+        }
+
+        .answerbuttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px
+        }
+
+        .answerbuttons button {
+            padding: 13px;
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 9px;
+            font-weight: 850
+        }
+
+        .answerbuttons button.chosen {
+            background: var(--pale);
+            border-color: var(--blue);
+            color: var(--blue)
+        }
+
+        .modalback {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #17233780;
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+            padding: 15px
+        }
+
+        .modalback.show {
+            display: flex
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 15px;
+            width: min(760px, 100%);
+            max-height: 92vh;
+            overflow: auto
+        }
+
+        .mh,
+        .mf {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .mf {
+            border: 0;
+            border-top: 1px solid var(--line);
+            justify-content: flex-end;
+            gap: 8px
+        }
+
+        .mb {
+            padding: 19px 20px
+        }
+
+        .mh h2 {
+            font-size: 17px;
+            margin: 0
+        }
+
+        .close {
+            border: 0;
+            border-radius: 7px;
+            padding: 7px 10px
+        }
+
+        .cardgrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .studentcard {
+            border: 2px solid #222;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            background: white;
+            color: #111;
+            break-inside: avoid
+        }
+
+        .studentcard .qr {
+            display: flex;
+            justify-content: center;
+            margin: 7px auto
+        }
+
+        .studentcard .sid {
+            font-weight: 900;
+            font-size: 12px
+        }
+
+        .orientmarker {
+            height: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .redmark {
+            display: block;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ed2929;
+            border: 2px solid #8b0000;
+            box-shadow: 0 0 0 2px #fff
+        }
+
+        .studentcard .orient {
+            display: flex;
+            justify-content: space-around;
+            font-size: 10px;
+            font-weight: 900;
+            margin-top: 7px
+        }
+
+        .studentcard .rotate {
+            font-size: 8px;
+            color: #555;
+            margin-top: 3px
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #202b3c;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 9px;
+            display: none;
+            z-index: 60
+        }
+
+        .toast.show {
+            display: block
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .hide {
+            display: none !important
+        }
+
+        @media(max-width:950px) {
+            .grid2 {
+                grid-template-columns: 1fr
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:700px) {
+            .app {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                display: none
+            }
+
+            .top {
+                padding: 0 15px
+            }
+
+            .content {
+                padding: 20px 14px
+            }
+
+            .heading {
+                display: block
+            }
+
+            .heading .actions {
+                margin-top: 13px
+            }
+
+            .grid3 {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .cardgrid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .side,
+            .top,
+            .content,
+            .modalback,
+            .no-print {
+                display: none !important
+            }
+
+            #printArea {
+                display: block !important
+            }
+
+            .cardgrid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10mm
+            }
+
+            .studentcard {
+                height: 75mm;
+                display: flex;
+                flex-direction: column;
+                justify-content: center
+            }
+
+            .studentcard .qr canvas {
+                width: 95px !important;
+                height: 95px !important
+            }
+        }
+
+        /* ===== Responsive layer: phone, tablet, desktop ===== */
+        html {
+            -webkit-text-size-adjust: 100%
+        }
+
+        button,
+        .tile,
+        .nav button {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        .app {
+            min-height: 100vh;
+            min-height: 100dvh
+        }
+
+        .side {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            height: 100dvh;
+            overflow-y: auto
+        }
+
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 4
+        }
+
+        .topleft {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .minilogo {
+            display: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 10px
+        }
+
+        .bottomnav {
+            display: none
+        }
+
+        .tablewrap {
+            -webkit-overflow-scrolling: touch
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            min-height: 40px
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px
+        }
+
+        @media(min-width:1100px) {
+            .content {
+                padding: 32px 40px
+            }
+        }
+
+        @media(max-width:950px) {
+            .side {
+                width: auto
+            }
+
+            .app {
+                grid-template-columns: 210px 1fr
+            }
+
+            .content {
+                padding: 24px 20px
+            }
+
+            .top {
+                padding: 0 20px
+            }
+        }
+
+        @media(max-width:700px) {
+            body {
+                font-size: 15px;
+                padding-bottom: calc(68px + env(safe-area-inset-bottom))
+            }
+
+            .app {
+                display: block
+            }
+
+            .top {
+                height: calc(56px + env(safe-area-inset-top));
+                padding: env(safe-area-inset-top) 14px 0
+            }
+
+            .minilogo {
+                display: grid
+            }
+
+            .content {
+                padding: 16px 14px 24px
+            }
+
+            .heading {
+                margin-bottom: 16px
+            }
+
+            .heading h1 {
+                font-size: 22px;
+                margin: 3px 0
+            }
+
+            .heading .actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px
+            }
+
+            .stats {
+                gap: 10px
+            }
+
+            .stat {
+                padding: 12px 14px
+            }
+
+            .stat b {
+                font-size: 20px
+            }
+
+            body:not([data-page=dashboard]) .stats {
+                display: none
+            }
+
+            .panel {
+                margin-bottom: 14px
+            }
+
+            .ph {
+                padding: 13px 14px;
+                flex-wrap: wrap
+            }
+
+            .pb {
+                padding: 14px
+            }
+
+            .btn {
+                min-height: 44px;
+                padding: 10px 14px
+            }
+
+            .ph .btn {
+                min-height: 40px
+            }
+
+            .actions .btn {
+                flex: 1 1 auto
+            }
+
+            .field input,
+            .field select,
+            .field textarea,
+            .option input[type=text] {
+                font-size: 16px;
+                min-height: 46px
+            }
+
+            .field textarea {
+                min-height: 90px
+            }
+
+            .row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0
+            }
+
+            .row>* {
+                flex: none
+            }
+
+            .option {
+                gap: 10px
+            }
+
+            .option input[type=radio] {
+                width: 22px;
+                height: 22px;
+                flex: none
+            }
+
+            .qbox input[type=checkbox],
+            .mb input[type=checkbox] {
+                width: 20px;
+                height: 20px;
+                vertical-align: middle;
+                margin-right: 8px
+            }
+
+            .tile {
+                padding: 14px
+            }
+
+            table {
+                min-width: 460px
+            }
+
+            th,
+            td {
+                padding: 10px 11px
+            }
+
+            .answerbuttons {
+                gap: 8px
+            }
+
+            .answerbuttons button {
+                min-height: 54px;
+                font-size: 17px
+            }
+
+            .scanner {
+                min-height: 240px
+            }
+
+            .scanner video {
+                max-height: 60vh
+            }
+
+            #camPlaceholder {
+                padding: 20px;
+                text-align: center;
+                color: #c9d2e0
+            }
+
+            .qhead {
+                flex-wrap: wrap;
+                gap: 6px
+            }
+
+            /* modal becomes a bottom sheet */
+            .modalback {
+                align-items: flex-end;
+                padding: 0
+            }
+
+            .modal {
+                width: 100%;
+                max-height: 92vh;
+                max-height: 92dvh;
+                border-radius: 18px 18px 0 0;
+                display: flex;
+                flex-direction: column
+            }
+
+            .mb {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                flex: 1;
+                padding: 16px
+            }
+
+            .mh,
+            .mf {
+                padding: 14px 16px;
+                flex: none
+            }
+
+            .mf {
+                padding-bottom: calc(14px + env(safe-area-inset-bottom));
+                position: sticky;
+                bottom: 0;
+                background: #fff
+            }
+
+            .mf .btn {
+                flex: 1
+            }
+
+            .close {
+                min-width: 44px;
+                min-height: 44px
+            }
+
+            /* bottom tab bar */
+            .bottomnav {
+                display: flex;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 6;
+                background: #fff;
+                border-top: 1px solid var(--line);
+                padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+                overflow-x: auto;
+                box-shadow: 0 -4px 18px #2436530f
+            }
+
+            .bottomnav button {
+                flex: 1 1 0;
+                min-width: 48px;
+                border: 0;
+                background: transparent;
+                color: #7a8698;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 2px;
+                padding: 6px 2px;
+                border-radius: 10px;
+                font-size: 10px;
+                font-weight: 700
+            }
+
+            .bottomnav .ni {
+                font-size: 19px;
+                line-height: 1.1
+            }
+
+            .bottomnav button.active {
+                color: var(--blue);
+                background: var(--pale)
+            }
+
+            .toast {
+                bottom: calc(84px + env(safe-area-inset-bottom));
+                max-width: calc(100vw - 28px);
+                text-align: center
+            }
+        }
+
+        @media(max-width:380px) {
+            .cardgrid {
+                grid-template-columns: 1fr
+            }
+
+            .grid3 {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .heading .actions {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* ===== Fit-to-screen on phones ===== */
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden
+        }
+
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%
+        }
+
+        .main,
+        .content,
+        .panel,
+        .pb,
+        .grid2>* {
+            min-width: 0
+        }
+
+        td,
+        .tile b,
+        .tile small,
+        .qbox {
+            overflow-wrap: anywhere
+        }
+
+        @media(max-width:700px) {
+            .pill {
+                white-space: normal;
+                word-break: break-word
+            }
+
+            .tablewrap {
+                overflow: visible
+            }
+
+            table {
+                min-width: 0;
+                width: 100%;
+                display: block
+            }
+
+            thead {
+                display: none
+            }
+
+            tbody {
+                display: block
+            }
+
+            tr {
+                display: block;
+                border: 1px solid var(--line);
+                border-radius: 11px;
+                margin: 10px 12px;
+                padding: 4px 12px;
+                background: #fff
+            }
+
+            .pb tr {
+                margin: 10px 0
+            }
+
+            td {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 12px;
+                border-bottom: 1px dashed #eaeef4;
+                padding: 9px 0;
+                text-align: right;
+                font-size: 14px
+            }
+
+            tr>td:last-child {
+                border-bottom: 0
+            }
+
+            td::before {
+                content: attr(data-label);
+                font-size: 10px;
+                font-weight: 800;
+                color: var(--muted);
+                letter-spacing: .6px;
+                text-align: left;
+                flex: none;
+                padding-top: 3px
+            }
+
+            td[data-label=""]::before,
+            td:not([data-label])::before {
+                content: none
+            }
+
+            td[data-label=""] {
+                justify-content: flex-end
+            }
+
+            td[data-label=""] .btn {
+                width: 100%
+            }
+
+            tr>td:first-child:not(.empty) {
+                display: block;
+                text-align: left;
+                font-weight: 700
+            }
+
+            tr>td:first-child:not(.empty)::before {
+                display: block;
+                margin-bottom: 3px
+            }
+
+            td.empty {
+                display: block;
+                text-align: center;
+                padding: 26px 8px
+            }
+
+            tr:has(td.empty) {
+                border: 0;
+                padding: 0
+            }
+
+            .answerbuttons button {
+                padding: 10px 0
+            }
+
+            .studentcard {
+                padding: 8px
+            }
+
+            .studentcard .sid {
+                font-size: 11px;
+                word-break: break-word
+            }
+
+            .option input[type=text] {
+                min-width: 0;
+                width: 100%
+            }
+
+            .heading .actions .btn {
+                width: 100%
+            }
+
+            .actions .btn {
+                min-width: 0
+            }
+
+            .live-actions,
+            .panel .actions {
+                width: 100%
+            }
+        }
+
+        body.modal-open {
+            overflow: hidden
+        }
+
+        @media(max-width:700px) {
+            body.modal-open .bottomnav {
+                display: none
+            }
+
+            .modalback {
+                height: 100vh;
+                height: 100dvh
+            }
+
+            .modal {
+                max-height: calc(100dvh - 24px)
+            }
+
+            .mf {
+                box-shadow: 0 -4px 14px #2436530f;
+                z-index: 2
+            }
+        }
+
+        @media print {
+            .bottomnav {
+                display: none !important
+            }
+
+            body {
+                padding: 0 !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <aside class="side">
+            <div class="brand">
+                <div class="logo">C</div>Classroom
+            </div>
+            <div>
+                <div class="navtitle">TEACHING</div>
+                <nav class="nav">
+                    <button class="active" data-page="dashboard"><span class="ni">▦</span>Dashboard</button><button
+                        data-page="library"><span class="ni">▤</span>Question library</button><button
+                        data-page="classes"><span class="ni">♙</span>Classes & students</button><button
+                        data-page="cards"><span class="ni">▧</span>Answer
+                        cards</button><button data-page="exams"><span class="ni">☷</span>Exams</button><button
+                        data-page="live"><span class="ni">◉</span>Live
+                        scanner</button>
+                </nav>
+            </div>
+            <div>
+                <div class="navtitle">ANALYSIS</div>
+                <nav class="nav"><button data-page="reports"><span class="ni">▥</span>Reports</button></nav>
+            </div>
+            <div class="sidefoot">Classroom Assessment<br><span>Local prototype · data stays in this browser</span>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="top">
+                <div class="topleft">
+                    <div class="logo minilogo">C</div><strong id="topTitle">Dashboard</strong>
+                </div>
+                <div class="user">T</div>
+            </header>
+            <div class="content">
+                <div class="heading">
+                    <div>
+                        <div class="eyebrow">CLASSROOM ASSESSMENT</div>
+                        <h1 id="title">Dashboard</h1>
+                        <p class="sub" id="subtitle">Create questions, run classroom exams and review results.</p>
+                    </div>
+                    <div class="actions"><button class="btn" onclick="openQuestion()">＋ Question</button><button
+                            class="btn primary" onclick="openExam()">＋ Create exam</button></div>
+                </div>
+                <div class="stats">
+                    <div class="stat"><small>Classes</small><b id="statClasses">0</b></div>
+                    <div class="stat"><small>Students</small><b id="statStudents">0</b></div>
+                    <div class="stat"><small>Question sets</small><b id="statSets">0</b></div>
+                    <div class="stat"><small>Completed exams</small><b id="statExams">0</b></div>
+                </div>
+                <div id="view"></div>
+            </div>
+        </main>
+    </div>
+    <nav class="bottomnav" aria-label="Main navigation">
+        <button class="active" data-page="dashboard"><span class="ni">▦</span><span>Home</span></button>
+        <button data-page="library"><span class="ni">▤</span><span>Library</span></button>
+        <button data-page="classes"><span class="ni">♙</span><span>Classes</span></button>
+        <button data-page="cards"><span class="ni">▧</span><span>Cards</span></button>
+        <button data-page="exams"><span class="ni">☷</span><span>Exams</span></button>
+        <button data-page="live"><span class="ni">◉</span><span>Scan</span></button>
+        <button data-page="reports"><span class="ni">▥</span><span>Reports</span></button>
+    </nav>
+    <div class="modalback" id="modal">
+        <div class="modal">
+            <div class="mh">
+                <h2 id="modalTitle">Create</h2><button class="close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="mb" id="modalBody"></div>
+            <div class="mf"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary"
+                    id="modalSave">Save</button></div>
+        </div>
+    </div>
+    <div id="printArea" class="hide"></div>
+    <div class="toast" id="toast"></div>
+    <script>
+        const $ = s => document.querySelector(s),
+            uid = () => Math.random().toString(36).slice(2, 10),
+            stamp = () => Date.now();
+        let db = JSON.parse(localStorage.getItem('classroom_assess_v1') || 'null') || {
+            classes: [{
+                id: 'c1',
+                name: 'Class 8 - A',
+                subject: 'General',
+                students: [{
+                    id: 'ST001',
+                    name: 'Aarav'
+                }, {
+                    id: 'ST002',
+                    name: 'Diya'
+                }, {
+                    id: 'ST003',
+                    name: 'Kavin'
+                }, {
+                    id: 'ST004',
+                    name: 'Meera'
+                }]
+            }],
+            questions: [{
+                id: 'q1',
+                text: 'Which is the largest planet?',
+                options: ['Earth', 'Jupiter', 'Mars', 'Venus'],
+                answer: 1,
+                subject: 'Science',
+                topic: 'Solar System'
+            }, {
+                id: 'q2',
+                text: 'What is 12 × 8?',
+                options: ['86', '92', '96', '108'],
+                answer: 2,
+                subject: 'Mathematics',
+                topic: 'Multiplication'
+            }],
+            exams: [],
+            results: []
+        };
+        let page = 'dashboard',
+            activeExam = null,
+            scanStream = null,
+            scanLoop = null,
+            selectedAnswer = 'A',
+            liveResponses = {};
+        db.questions.forEach(q => {
+            if (!q.classId || !db.classes.some(c => c.id === q.classId)) q.classId = db.classes[0]?.id || ''
+        });
+        let libClass = db.classes[0]?.id || '';
+
+        function persist() {
+            localStorage.setItem('classroom_assess_v1', JSON.stringify(db));
+            stats()
+        }
+
+        function safe(s = '') {
+            return String(s).replace(/[&<>"']/g, c => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[c]))
+        }
+
+        function notify(s) {
+            $('#toast').textContent = s;
+            $('#toast').classList.add('show');
+            setTimeout(() => $('#toast').classList.remove('show'), 2200)
+        }
+
+        function stats() {
+            $('#statClasses').textContent = db.classes.length;
+            $('#statStudents').textContent = db.classes.reduce((n, c) => n + c.students.length, 0);
+            $('#statSets').textContent = db.questions.length;
+            $('#statExams').textContent = db.results.length
+        }
+
+        function go(p) {
+            stopCamera();
+            page = p;
+            document.body.dataset.page = p;
+            // window.scrollTo(0, 0);
+            document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === p));
+            let names = {
+                dashboard: 'Dashboard',
+                library: 'Question library',
+                classes: 'Classes & students',
+                cards: 'Answer cards',
+                exams: 'Exams',
+                live: 'Live scanner',
+                reports: 'Reports'
+            };
+            $('#title').textContent = names[p];
+            $('#topTitle').textContent = names[p];
+            $('#subtitle').textContent = ({
+                dashboard: 'Create questions, run classroom exams and review results.',
+                library: 'Build and organize your classroom question bank.',
+                classes: 'Manage class lists and student card IDs.',
+                cards: 'Create printable, uniquely assigned student answer cards.',
+                exams: 'Prepare assessments and launch a live session.',
+                live: 'Scan student response cards with a phone or computer camera.',
+                reports: 'Review student-wise marks and export your results.'
+            })[p];
+            render()
+        }
+        document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => go(b.dataset.page));
+
+        function render() {
+            stats();
+            let v = $('#view');
+            if (page === 'dashboard') v.innerHTML = dashboard();
+            if (page === 'library') v.innerHTML = library();
+            if (page === 'classes') v.innerHTML = classesView();
+            if (page === 'cards') v.innerHTML = cardsView();
+            if (page === 'exams') v.innerHTML = examsView();
+            if (page === 'live') v.innerHTML = liveView();
+            if (page === 'reports') v.innerHTML = reportsView();
+            bindView()
+        }
+
+        function dashboard() {
+            let recent = db.results.slice(-5).reverse();
+            return `<div class="grid2"><section class="panel"><div class="ph"><h2>Quick actions</h2></div><div class="pb grid3"><div class="tile" onclick="go('library')"><div class="emoji">📚</div><b>Question bank</b><small>Create MCQs</small></div><div class="tile" onclick="go('classes')"><div class="emoji">👩‍🎓</div><b>Manage class</b><small>Add students</small></div><div class="tile" onclick="go('cards')"><div class="emoji">▧</div><b>Print cards</b><small>Student response cards</small></div><div class="tile" onclick="openExam()"><div class="emoji">📝</div><b>New exam</b><small>Prepare a quiz</small></div><div class="tile" onclick="go('live')"><div class="emoji">📷</div><b>Scan answers</b><small>Camera scanner</small></div><div class="tile" onclick="go('reports')"><div class="emoji">📊</div><b>Reports</b><small>Marks & exports</small></div></div></section><section class="panel"><div class="ph"><h2>Recent results</h2><button class="btn" onclick="go('reports')">View all</button></div><div class="pb">${recent.length ? recent.map(r => `<p><b>${safe(r.examName)}</b><br><small class="muted">${safe(r.className)} · ${r.date} · ${r.records.length} students</small></p>`).join('') : '<div class="empty">No exams completed yet.</div>'}</div></section></div>`
+        }
+
+        function library() {
+            let list = db.questions.filter(q => !libClass || q.classId === libClass),
+                cn = id => safe(db.classes.find(c => c.id === id)?.name || '—');
+            return `<div class="panel"><div class="ph"><h2>Question bank</h2><button class="btn primary" onclick="openQuestion()">＋ Add question</button></div><div class="pb" style="padding-bottom:0"><div class="field" style="max-width:340px"><label>Show questions for class</label><select onchange="libClass=this.value;render()"><option value="" ${!libClass ? 'selected' : ''}>All classes</option>${db.classes.map(c => `<option value="${c.id}" ${c.id === libClass ? 'selected' : ''}>${safe(c.name)} (${db.questions.filter(q => q.classId === c.id).length})</option>`).join('')}</select></div></div><div class="tablewrap"><table><thead><tr><th>QUESTION</th><th>CLASS</th><th>SUBJECT</th><th>TOPIC</th><th>ANSWER</th><th></th></tr></thead><tbody>${list.map(q => `<tr><td>${safe(q.text)}</td><td><span class="pill">${cn(q.classId)}</span></td><td>${safe(q.subject)}</td><td>${safe(q.topic)}</td><td><span class="pill good">${'ABCD'[q.answer]}</span></td><td><button class="btn danger" onclick="deleteQuestion('${q.id}')">Delete</button></td></tr>`).join('') || '<tr><td colspan="6" class="empty">No questions for this class yet. Tap “＋ Add question”.</td></tr>'}</tbody></table></div></div>`
+        }
+
+        function classesView() {
+            return `<div class="grid2"><section class="panel"><div class="ph"><h2>Classes</h2><button class="btn primary" onclick="openClass()">＋ New class</button></div><div class="pb">${db.classes.map(c => `<div class="tile" style="margin-bottom:9px" onclick="selectClass('${c.id}')"><b>${safe(c.name)}</b><small>${safe(c.subject)} · ${c.students.length} students</small></div>`).join('') || '<div class="empty">Create your first class.</div>'}</div></section><section class="panel"><div class="ph"><h2>Students</h2><button class="btn" onclick="openStudent()">＋ Add student</button></div><div class="pb" id="studentList">${studentTable()}</div></section></div>`
+        }
+        let currentClass = db.classes[0]?.id || null;
+
+        function studentTable() {
+            let c = db.classes.find(x => x.id === currentClass);
+            return c ? `<div class="field"><label>Selected class</label><select id="classSelect">${db.classes.map(x => `<option value="${x.id}" ${x.id === currentClass ? 'selected' : ''}>${safe(x.name)}</option>`)}</select></div><div class="tablewrap"><table><thead><tr><th>STUDENT</th><th>CARD ID</th></tr></thead><tbody>${c.students.map(s => `<tr><td>${safe(s.name)}</td><td><span class="pill">${safe(s.id)}</span></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Create a class first.</div>'
+        }
+
+        function selectClass(id) {
+            currentClass = id;
+            $('#studentList').innerHTML = studentTable();
+            $('#classSelect').onchange = e => selectClass(e.target.value)
+        }
+
+        function cardsView() {
+            return `<div class="panel"><div class="ph"><h2>Printable answer cards</h2><button class="btn primary" onclick="printCards()">Print cards / Save PDF</button></div><div class="pb"><p class="muted">Each card is assigned to one student. Students rotate the card so the selected answer letter is at the top. The red marker indicates the card's physical top; the QR identifies the student.</p><div class="field"><label>Class</label><select id="cardClass">${db.classes.map(c => `<option value="${c.id}">${safe(c.name)}</option>`).join('')}</select></div><div class="cardgrid" id="cardPreview"></div></div></div>`
+        }
+
+        function examsView() {
+            return `<div class="panel"><div class="ph"><h2>Exam library</h2><button class="btn primary" onclick="openExam()">＋ Create exam</button></div><div class="tablewrap"><table><thead><tr><th>EXAM</th><th>CLASS</th><th>QUESTIONS</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>${db.exams.map(e => `<tr><td><b>${safe(e.name)}</b></td><td>${safe(db.classes.find(c => c.id === e.classId)?.name || 'Class removed')}</td><td>${e.questionIds.length}</td><td><span class="pill">${e.status || 'Ready'}</span></td><td><button class="btn primary" onclick="launchExam('${e.id}')">Start live</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">No exams created yet.</td></tr>'}</tbody></table></div></div>`
+        }
+
+        function liveView() {
+            let e = db.exams.find(x => x.id === activeExam);
+            return `<div class="grid2"><section class="panel"><div class="ph"><h2>Live classroom scanner</h2><span class="pill ${e ? 'good' : ''}">${e ? 'SESSION ACTIVE' : 'NO ACTIVE SESSION'}</span></div><div class="pb">${e ? `<h3>${safe(e.name)}</h3><p class="muted">Question ${e.current + 1} of ${e.questionIds.length}</p><div class="qbox"><b>${safe(getQ(e.questionIds[e.current])?.text || 'Exam completed')}</b><div class="answerbuttons" style="margin-top:12px">${['A', 'B', 'C', 'D'].map(a => `<button class="${selectedAnswer === a ? 'chosen' : ''}" onclick="selectedAnswer='${a}';render()">${a}</button>`).join('')}</div></div><div class="actions"><button class="btn" onclick="previousQuestion()">← Previous</button><button class="btn primary" onclick="nextQuestion()">Next question →</button><button class="btn green" onclick="finishExam()">Finish exam</button></div>` : `<div class="empty">Choose an exam and press Start live to begin.</div><button class="btn primary" onclick="go('exams')">Open exams</button>`}</div></section><section class="panel"><div class="ph"><h2>Camera scan</h2></div><div class="pb"><div class="scanner"><video id="video" playsinline autoplay muted></video><canvas id="canvas"></canvas><div class="scanoverlay"></div><div id="camPlaceholder">Camera preview will appear here</div></div><div class="actions" style="margin-top:10px"><button class="btn primary" id="startCam">Start camera</button><button class="btn" id="stopCam">Stop</button></div><p class="scanstatus" id="scanStatus">Allow camera access. QR identity and red orientation-marker recognition are enabled. Keep the full card visible.</p><div class="field" style="margin-top:12px"><label>Manual response fallback</label><select id="manualStudent"><option value="">Select student</option>${(db.classes.find(c => c.id === e?.classId)?.students || []).map(s => `<option value="${s.id}">${safe(s.name)} (${s.id})</option>`).join('')}</select></div><div class="answerbuttons">${['A', 'B', 'C', 'D'].map(a => `<button onclick="selectedAnswer='${a}';this.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('chosen'));this.classList.add('chosen')" class="${selectedAnswer === a ? 'chosen' : ''}">${a}</button>`).join('')}</div><button class="btn primary" style="width:100%;margin-top:9px" onclick="recordManual()">Record response</button></div></section></div><section class="panel"><div class="ph"><h2>Responses captured</h2><span class="pill">${Object.keys(liveResponses).length} students</span></div><div class="pb">${Object.entries(liveResponses).map(([id, a]) => `<span class="pill good" style="margin:3px">${safe(id)} · ${a}</span>`).join('') || '<span class="muted">No responses captured for this question yet.</span>'}</div></section>`
+        }
+
+        function reportsView() {
+            return `<div class="panel"><div class="ph"><h2>Exam results</h2><div class="actions"><button class="btn" onclick="exportAllCSV()">Export CSV</button><button class="btn primary" onclick="exportAllExcel()">Export Excel</button></div></div><div class="tablewrap"><table><thead><tr><th>EXAM</th><th>CLASS</th><th>DATE</th><th>STUDENTS</th><th>AVERAGE</th><th>EXPORT</th></tr></thead><tbody>${db.results.map((r, i) => `<tr><td>${safe(r.examName)}</td><td>${safe(r.className)}</td><td>${r.date}</td><td>${r.records.length}</td><td>${r.average}%</td><td><button class="btn" onclick="exportResult(${i})">Excel</button></td></tr>`).join('') || '<tr><td colspan="6" class="empty">No results available. Complete an exam to see reports.</td></tr>'}</tbody></table></div></div>`
+        }
+
+        function bindView() {
+            if (scanStream && $('#video')) {
+                let v = $('#video');
+                v.muted = true;
+                v.srcObject = scanStream;
+                v.play().catch(() => { });
+                $('#camPlaceholder')?.classList.add('hide')
+            }
+            if ($('#classSelect')) $('#classSelect').onchange = e => selectClass(e.target.value);
+            if ($('#cardClass')) {
+                updateCardPreview();
+                $('#cardClass').onchange = updateCardPreview
+            }
+            if ($('#startCam')) $('#startCam').onclick = startCamera;
+            if ($('#stopCam')) $('#stopCam').onclick = stopCamera
+        }
+
+        function openModal(title, body, save) {
+            $('#modalTitle').textContent = title;
+            $('#modalBody').innerHTML = body;
+            $('#modal').classList.add('show');
+            document.body.classList.add('modal-open');
+            $('#modalBody').scrollTop = 0;
+            $('#modalSave').onclick = save
+        }
+
+        function closeModal() {
+            $('#modal').classList.remove('show');
+            document.body.classList.remove('modal-open')
+        }
+
+        function openClass() {
+            openModal('Create class', `<div class="field"><label>Class name</label><input id="className" placeholder="e.g. Class 8 - A"></div><div class="field"><label>Subject / group</label><input id="classSubject" placeholder="e.g. Science"></div>`, () => {
+                let name = $('#className').value.trim();
+                if (!name) return notify('Enter class name');
+                db.classes.push({
+                    id: uid(),
+                    name,
+                    subject: $('#classSubject').value,
+                    students: []
+                });
+                currentClass = db.classes.at(-1).id;
+                libClass = currentClass;
+                persist();
+                closeModal();
+                render()
+            })
+        }
+
+        function openStudent() {
+            if (!db.classes.length) return notify('Create a class first');
+            openModal('Add student', `<div class="field"><label>Class</label><select id="stuClass">${db.classes.map(c => `<option value="${c.id}">${safe(c.name)}</option>`)}</select></div><div class="field"><label>Student name</label><input id="stuName" placeholder="Full name"></div><div class="field"><label>Student ID / roll number</label><input id="stuId" placeholder="e.g. 08A01"></div>`, () => {
+                let c = db.classes.find(c => c.id === $('#stuClass').value),
+                    name = $('#stuName').value.trim(),
+                    id = $('#stuId').value.trim();
+                if (!name || !id) return notify('Enter name and student ID');
+                if (c.students.some(s => s.id === id)) return notify('Student ID already exists in this class');
+                c.students.push({
+                    id,
+                    name
+                });
+                currentClass = c.id;
+                persist();
+                closeModal();
+                render()
+            })
+        }
+
+        function openQuestion() {
+            if (!db.classes.length) return notify('Create a class first');
+            let defC = libClass || db.classes[0].id;
+            openModal('Add multiple-choice question', `<div class="field"><label>Class</label><select id="qClass">${db.classes.map(c => `<option value="${c.id}" ${c.id === defC ? 'selected' : ''}>${safe(c.name)}</option>`).join('')}</select></div><div class="field"><label>Question</label><textarea id="qText" placeholder="Enter the question"></textarea></div><div class="row"><div class="field"><label>Subject</label><input id="qSubject" placeholder="Science"></div><div class="field"><label>Topic / unit</label><input id="qTopic" placeholder="Unit 1"></div></div><label class="muted">Options — choose the correct answer</label><div id="opts">${['A', 'B', 'C', 'D'].map((a, i) => `<div class="option"><input type="radio" name="correct" value="${i}" ${i === 0 ? 'checked' : ''}><b>${a}</b><input type="text" id="opt${i}" placeholder="Option ${a}"></div>`).join('')}</div>`, () => {
+                let text = $('#qText').value.trim(),
+                    options = [0, 1, 2, 3].map(i => $('#opt' + i).value.trim()),
+                    answer = +$('input[name=correct]:checked').value,
+                    classId = $('#qClass').value;
+                if (!text || options.some(x => !x)) return notify('Complete question and all four options');
+                db.questions.push({
+                    id: uid(),
+                    classId,
+                    text,
+                    options,
+                    answer,
+                    subject: $('#qSubject').value,
+                    topic: $('#qTopic').value
+                });
+                libClass = classId;
+                persist();
+                closeModal();
+                render();
+                notify('Question added to ' + (db.classes.find(c => c.id === classId)?.name || 'class'))
+            })
+        }
+
+        function examQList(cid) {
+            let qs = db.questions.filter(q => q.classId === cid);
+            return qs.length ? qs.map(q => `<label style="display:block;padding:8px;border-bottom:1px solid #eee"><input type="checkbox" name="examQ" value="${q.id}" checked> ${safe(q.text)}</label>`).join('') : '<div class="empty">This class has no questions yet. Add questions to it first.</div>'
+        }
+
+        function openExam() {
+            if (!db.classes.length) return notify('Create a class first');
+            if (!db.questions.length) return notify('Create questions first');
+            let first = libClass || db.classes[0].id;
+            openModal('Create exam', `<div class="field"><label>Exam name</label><input id="examName" placeholder="Unit 1 Assessment"></div><div class="field"><label>Class</label><select id="examClass" onchange="document.getElementById('examQList').innerHTML=examQList(this.value)">${db.classes.map(c => `<option value="${c.id}" ${c.id === first ? 'selected' : ''}>${safe(c.name)}</option>`).join('')}</select></div><div class="field"><label>Select questions (from this class)</label><div id="examQList" style="max-height:220px;overflow:auto">${examQList(first)}</div></div>`, () => {
+                let name = $('#examName').value.trim(),
+                    ids = [...document.querySelectorAll('input[name=examQ]:checked')].map(x => x.value);
+                if (!name || !ids.length) return notify('Enter exam name and choose questions');
+                db.exams.push({
+                    id: uid(),
+                    name,
+                    classId: $('#examClass').value,
+                    questionIds: ids,
+                    status: 'Ready',
+                    current: 0
+                });
+                persist();
+                closeModal();
+                go('exams')
+            })
+        }
+
+        function getQ(id) {
+            return db.questions.find(q => q.id === id)
+        }
+
+        function launchExam(id) {
+            let e = db.exams.find(x => x.id === id);
+            if (!e) return;
+            e.status = 'Live';
+            e.current = 0;
+            activeExam = id;
+            liveResponses = {};
+            persist();
+            go('live')
+        }
+
+        function recordManual() {
+            let id = $('#manualStudent')?.value;
+            if (!id) return notify('Select a student');
+            if (!activeExam) return notify('Start an exam first');
+            liveResponses[id] = selectedAnswer;
+            notify('Response recorded');
+            render()
+        }
+
+        function previousQuestion() {
+            let e = db.exams.find(x => x.id === activeExam);
+            if (e && e.current > 0) e.current--;
+            liveResponses = {};
+            render()
+        }
+
+        function nextQuestion() {
+            let e = db.exams.find(x => x.id === activeExam);
+            if (!e) return;
+            if (e.current < e.questionIds.length - 1) e.current++;
+            else notify('Last question — finish the exam');
+            liveResponses = {};
+            render()
+        }
+
+        function finishExam() {
+            let e = db.exams.find(x => x.id === activeExam);
+            if (!e) return;
+            let c = db.classes.find(x => x.id === e.classId),
+                records = (c?.students || []).map(s => ({
+                    studentId: s.id,
+                    name: s.name,
+                    answers: {},
+                    score: 0,
+                    total: e.questionIds.length
+                }));
+            records.forEach(r => {
+                let n = 0;
+                e.questionIds.forEach((qid, i) => {
+                    let q = getQ(qid);
+                    let ans = liveResponses[r.studentId];
+                    if (ans && 'ABCD'[q.answer] === ans) n++
+                });
+                r.score = n
+            });
+            let average = records.length ? Math.round(records.reduce((n, r) => n + r.score, 0) / records.length / e.questionIds.length * 100) : 0;
+            db.results.push({
+                examId: e.id,
+                examName: e.name,
+                className: c?.name || '',
+                date: new Date().toLocaleDateString(),
+                average,
+                records
+            });
+            e.status = 'Completed';
+            persist();
+            activeExam = null;
+            liveResponses = {};
+            stopCamera();
+            go('reports');
+            notify('Exam results saved')
+        }
+
+        function updateCardPreview() {
+            let c = db.classes.find(x => x.id === $('#cardClass').value);
+            if (!c) return;
+            let el = $('#cardPreview');
+            el.innerHTML = '';
+            c.students.forEach(s => {
+                let card = document.createElement('div');
+                card.className = 'studentcard';
+                card.innerHTML = `<div style="font-size:10px;font-weight:900;letter-spacing:1px">CLASSROOM RESPONSE CARD</div><div class="sid">${safe(s.name)} · ${safe(s.id)}</div><div class="orientmarker" aria-label="Orientation marker"><span class="redmark"></span></div><div class="qr"></div><div class="orient"><span>A ▲</span><span>B ▲</span><span>C ▲</span><span>D ▲</span></div><div class="rotate">Turn the card so the chosen letter is at the TOP.<br>Keep the red marker at the top edge.</div>`;
+                el.append(card);
+                new QRCode(card.querySelector('.qr'), {
+                    text: 'CLASSROOM:' + s.id,
+                    width: 90,
+                    height: 90,
+                    correctLevel: QRCode.CorrectLevel.M
+                })
+            })
+        }
+
+        function printCards() {
+            updateCardPreview();
+            $('#printArea').innerHTML = $('#cardPreview').outerHTML;
+            window.print()
+        }
+
+        function startCamera() {
+            let video = $('#video');
+            if (!navigator.mediaDevices?.getUserMedia) return notify(window.isSecureContext ? 'Camera is not supported in this browser' : 'Camera needs HTTPS or localhost — host this file or open it from localhost');
+            navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: {
+                        ideal: 'environment'
+                    }
+                },
+                audio: false
+            }).then(stream => {
+                scanStream = stream;
+                video.muted = true;
+                video.srcObject = stream;
+                video.play().catch(() => { });
+                $('#camPlaceholder').classList.add('hide');
+                $('#scanStatus').textContent = 'Camera running. Point at a student QR card. QR identity plus red-marker direction are used to infer orientation. Keep the entire card visible and avoid red objects near it.';
+                scanLoop = setInterval(scanFrame, 250)
+            }).catch(e => {
+                $('#scanStatus').textContent = 'Camera error: ' + e.message
+            })
+        }
+
+        function stopCamera() {
+            if (scanLoop) clearInterval(scanLoop);
+            scanLoop = null;
+            if (scanStream) scanStream.getTracks().forEach(t => t.stop());
+            scanStream = null
+        }
+        let lastAutoScan = {
+            key: '',
+            time: 0
+        };
+
+        function scanFrame() {
+            let v = $('#video'),
+                c = $('#canvas');
+            if (!v || !v.videoWidth || !window.jsQR) return;
+            let ctx = c.getContext('2d', {
+                willReadFrequently: true
+            });
+            c.width = v.videoWidth;
+            c.height = v.videoHeight;
+            ctx.drawImage(v, 0, 0, c.width, c.height);
+            let d = ctx.getImageData(0, 0, c.width, c.height),
+                code = jsQR(d.data, d.width, d.height, {
+                    inversionAttempts: 'attemptBoth'
+                });
+            if (!code || !code.data.startsWith('CLASSROOM:')) return;
+            let id = code.data.slice(10);
+            let pts = [code.location.topLeftCorner, code.location.topRightCorner, code.location.bottomRightCorner, code.location.bottomLeftCorner];
+            let cx = pts.reduce((a, p) => a + p.x, 0) / 4,
+                cy = pts.reduce((a, p) => a + p.y, 0) / 4;
+            let red = findRedMarker(d, cx, cy);
+            if (!red) {
+                $('#scanStatus').textContent = 'Student ' + id + ' identified. Red orientation marker not found — move the complete card into view.';
+                return
+            }
+            let dx = red.x - cx,
+                dy = red.y - cy;
+            let angle = Math.atan2(-dy, dx) * 180 / Math.PI;
+            let answer;
+            if (angle >= 45 && angle < 135) answer = 'A';
+            else if (angle >= -45 && angle < 45) answer = 'B';
+            else if (angle >= -135 && angle < -45) answer = 'C';
+            else answer = 'D';
+            let key = id + ':' + answer,
+                now = Date.now();
+            $('#scanStatus').textContent = 'Detected ' + id + ' · Answer ' + answer + ' · marker ' + Math.round(angle) + '°';
+            let sel = $('#manualStudent');
+            if (sel) sel.value = id;
+            try {
+                if (activeExam && navigator.vibrate) navigator.vibrate(40)
+            } catch (_) { }
+            if (activeExam && now - lastAutoScan.time > 1800 && lastAutoScan.key !== key) {
+                liveResponses[id] = answer;
+                lastAutoScan = {
+                    key,
+                    time: now
+                };
+                let q = getQ(db.exams.find(e => e.id === activeExam)?.questionIds[db.exams.find(e => e.id === activeExam)?.current]);
+                let correct = q ? 'ABCD'[q.answer] : '';
+                notify('Captured ' + id + ' · ' + answer + (correct ? ' · ' + (answer === correct ? 'Correct' : 'Recorded') : ''));
+                let count = $('#view .pill');
+            }
+        }
+
+        function findRedMarker(imageData, cx, cy) {
+            let data = imageData.data,
+                w = imageData.width,
+                h = imageData.height;
+            let minX = Math.max(0, Math.floor(cx - w * .42)),
+                maxX = Math.min(w, Math.ceil(cx + w * .42)),
+                minY = Math.max(0, Math.floor(cy - h * .42)),
+                maxY = Math.min(h, Math.ceil(cy + h * .42));
+            let sx = 0,
+                sy = 0,
+                n = 0;
+            for (let y = minY; y < maxY; y += 2) {
+                for (let x = minX; x < maxX; x += 2) {
+                    let i = (y * w + x) * 4,
+                        r = data[i],
+                        g = data[i + 1],
+                        b = data[i + 2];
+                    if (r > 125 && r > g * 1.55 && r > b * 1.35 && g < 125 && b < 125) {
+                        sx += x;
+                        sy += y;
+                        n++
+                    }
+                }
+            }
+            if (n < 8) return null;
+            return {
+                x: sx / n,
+                y: sy / n
+            }
+        }
+
+        function deleteQuestion(id) {
+            db.questions = db.questions.filter(q => q.id !== id);
+            persist();
+            render()
+        }
+
+        function exportAllCSV() {
+            let rows = [
+                ['Exam', 'Class', 'Date', 'Student ID', 'Student', 'Score', 'Total']
+            ];
+            db.results.forEach(r => r.records.forEach(s => rows.push([r.examName, r.className, r.date, s.studentId, s.name, s.score, s.total])));
+            download(rows.map(r => r.map(x => '"' + String(x ?? '').replace(/"/g, '""') + '"').join(',')).join('\n'), 'classroom-results.csv', 'text/csv')
+        }
+
+        function exportAllExcel() {
+            if (!window.XLSX) return exportAllCSV();
+            let rows = [];
+            db.results.forEach(r => r.records.forEach(s => rows.push({
+                Exam: r.examName,
+                Class: r.className,
+                Date: r.date,
+                StudentID: s.studentId,
+                Student: s.name,
+                Score: s.score,
+                Total: s.total,
+                Percentage: Math.round(s.score / s.total * 100)
+            })));
+            let wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Results');
+            XLSX.writeFile(wb, 'classroom-results.xlsx')
+        }
+
+        function exportResult(i) {
+            let r = db.results[i];
+            let rows = r.records.map(s => ({
+                StudentID: s.studentId,
+                Student: s.name,
+                Score: s.score,
+                Total: s.total
+            }));
+            if (window.XLSX) {
+                let wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Scores');
+                XLSX.writeFile(wb, r.examName.replace(/\W+/g, '_') + '.xlsx')
+            } else exportAllCSV()
+        }
+
+        function download(text, name, type) {
+            let a = document.createElement('a'),
+                u = URL.createObjectURL(new Blob([text], {
+                    type
+                }));
+            a.href = u;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                a.remove();
+                URL.revokeObjectURL(u)
+            }, 1500)
+        }
+
+        function labelTables() {
+            document.querySelectorAll('#view table').forEach(t => {
+                const h = [...t.querySelectorAll('thead th')].map(x => x.textContent.trim());
+                t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => {
+                    if (h[i] !== undefined) td.setAttribute('data-label', h[i])
+                }))
+            })
+        }
+        new MutationObserver(labelTables).observe($('#view'), {
+            childList: true,
+            subtree: true
+        });
+        stats();
+        render();
+        labelTables();
+    </script>
+</body>
+
+</html>
